@@ -1,0 +1,23 @@
+QWidget { background:#fcfaf6; color:#292335; font:10pt "Segoe UI"; }
+#rail, #rail QLabel, QListWidget { background:#f1ede5; border:none; }
+#rail { border-right:1px solid #ded8cd; }
+#rail QLabel { color:#635971; font:600 9pt "Segoe UI"; }
+#rail #brand { color:#322545; font:bold 21pt Georgia; padding-bottom:5px; }
+#heading { font:bold 25pt Georgia; color:#332445; }
+#guide { color:#5e536c; padding-bottom:5px; }
+#stats { color:#58476e; font:10pt Consolas; padding:7px; }
+QListWidget { outline:none; }
+QListWidget::item { padding:11px 7px; border-radius:8px; }
+QListWidget::item:hover { background:#e7dfef; }
+QListWidget::item:selected { background:#543391; color:white; }
+QPushButton,QComboBox,QLineEdit { background:#fffefa; border:1px solid #dcd5cc; border-radius:9px; padding:9px 12px; }
+QComboBox { padding-right:24px; }
+QComboBox::drop-down { width:21px; border:none; }
+QComboBox QAbstractItemView { selection-background-color:#543391; selection-color:white; }
+QPushButton:hover,QPushButton:focus,QComboBox:focus,QLineEdit:focus { background:#f0e8ff; border-color:#825eb5; }
+QPushButton:pressed { background:#decdf9; }
+QPushButton#primary { background:#ea592b; color:#22162b; font:bold 11pt "Segoe UI"; border:none; padding:12px; }
+QPushButton#primary:hover { background:#ff794b; }
+QPushButton:disabled,#primary:disabled { color:#776e7c; background:#ded9d5; }
+QGraphicsView { background:#fffefa; border:1px solid #ded7d0; border-radius:14px; }
+QPlainTextEdit { background:#fffefa; color:#332445; }

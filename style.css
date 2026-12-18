@@ -1,0 +1,17 @@
+:root { --ink:#322545; --accent:#543391; --paper:#fcfaf6; --line:#ded7d0; }
+.stApp, [data-testid="stHeader"] { background:var(--paper); color:var(--ink); }
+.stMainBlockContainer { max-width:1180px; padding-top:4rem; }
+.stApp h1 { font: bold clamp(2.3rem,5vw,4rem) Georgia,serif; color:var(--ink); letter-spacing:-.04em; }
+.stApp h1::before { content:""; display:block; width:64px; height:6px; background:#ea592b; margin-bottom:18px; }
+.stApp label p, .stApp [data-testid="stCaptionContainer"] p { color:#5e536c; }
+.stApp [data-baseweb="input"], .stApp [data-baseweb="select"] > div {
+  background:#fffefa; border:1px solid var(--line); border-radius:12px; color:var(--ink);
+}
+.stApp input { color:var(--ink); -webkit-text-fill-color:var(--ink); }
+.stApp [data-baseweb="tag"] { background:var(--accent); color:white; border-radius:8px; }
+.stApp .stButton button, .stApp .stDownloadButton button {
+  background:var(--accent); color:white; border:none; padding:.7rem 1.5rem; border-radius:12px;
+}
+.stApp .stButton button { background:#ea592b; color:#22162b; font-weight:700; }
+.stApp button:hover { filter:brightness(1.08); }
+.stApp [data-testid="stImage"] { background:#fffefa; border:1px solid var(--line); border-radius:14px; padding:1rem; }

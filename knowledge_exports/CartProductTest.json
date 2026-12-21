@@ -1,0 +1,499 @@
+{
+  "url": "https://github.com/jaygajera17/E-commerce-project-springBoot",
+  "commit": "5e74a46b4b70623d0e4a0c9c4aee3bd1777185d2",
+  "source": "src\\test\\java\\com\\jtspringproject\\JtSpringProject\\models\\CartProductTest.java",
+  "sha256": "a4822d869faa5fbbfaf25a504c11a4acf65b7abe70d7e2b8711636c6cbfe8779",
+  "joern_job": "1a233dafddd0",
+  "syntax_job": "4eac8bb36aea",
+  "nodes": [
+    {
+      "id": 0,
+      "kind": "File",
+      "label": "CartProductTest.java"
+    },
+    {
+      "id": 1,
+      "kind": "Method",
+      "label": "testConstructorAndGetters (L9)",
+      "line": 9,
+      "declaration": "method_declaration",
+      "joern_full_name": "com.jtspringproject.JtSpringProject.models.CartProductTest.testConstructorAndGetters:void()"
+    },
+    {
+      "id": 2,
+      "kind": "Method",
+      "label": "testSetters (L28)",
+      "line": 28,
+      "declaration": "method_declaration",
+      "joern_full_name": "com.jtspringproject.JtSpringProject.models.CartProductTest.testSetters:void()"
+    },
+    {
+      "id": 3,
+      "kind": "Import",
+      "label": "import org.junit.jupiter.api.Test;",
+      "line": 3
+    },
+    {
+      "id": 4,
+      "kind": "Import",
+      "label": "import static org.junit.jupiter.api.Assertions.*;",
+      "line": 4
+    },
+    {
+      "id": 5,
+      "kind": "CallSite",
+      "label": "cart.setId()",
+      "line": 12,
+      "caller": "testConstructorAndGetters (L9)",
+      "name": "setId",
+      "receiver": "cart"
+    },
+    {
+      "id": 6,
+      "kind": "CallSite",
+      "label": "product.setId()",
+      "line": 15,
+      "caller": "testConstructorAndGetters (L9)",
+      "name": "setId",
+      "receiver": "product"
+    },
+    {
+      "id": 7,
+      "kind": "CallSite",
+      "label": "assertNotNull()",
+      "line": 19,
+      "caller": "testConstructorAndGetters (L9)",
+      "name": "assertNotNull",
+      "receiver": ""
+    },
+    {
+      "id": 8,
+      "kind": "CallSite",
+      "label": "cartProduct.getId()",
+      "line": 19,
+      "caller": "testConstructorAndGetters (L9)",
+      "name": "getId",
+      "receiver": "cartProduct"
+    },
+    {
+      "id": 9,
+      "kind": "CallSite",
+      "label": "assertEquals()",
+      "line": 20,
+      "caller": "testConstructorAndGetters (L9)",
+      "name": "assertEquals",
+      "receiver": ""
+    },
+    {
+      "id": 10,
+      "kind": "CallSite",
+      "label": "cartProduct.getId().getCartId()",
+      "line": 20,
+      "caller": "testConstructorAndGetters (L9)",
+      "name": "getCartId",
+      "receiver": "cartProduct.getId()"
+    },
+    {
+      "id": 11,
+      "kind": "CallSite",
+      "label": "cartProduct.getId()",
+      "line": 20,
+      "caller": "testConstructorAndGetters (L9)",
+      "name": "getId",
+      "receiver": "cartProduct"
+    },
+    {
+      "id": 12,
+      "kind": "CallSite",
+      "label": "assertEquals()",
+      "line": 21,
+      "caller": "testConstructorAndGetters (L9)",
+      "name": "assertEquals",
+      "receiver": ""
+    },
+    {
+      "id": 13,
+      "kind": "CallSite",
+      "label": "cartProduct.getId().getProductId()",
+      "line": 21,
+      "caller": "testConstructorAndGetters (L9)",
+      "name": "getProductId",
+      "receiver": "cartProduct.getId()"
+    },
+    {
+      "id": 14,
+      "kind": "CallSite",
+      "label": "cartProduct.getId()",
+      "line": 21,
+      "caller": "testConstructorAndGetters (L9)",
+      "name": "getId",
+      "receiver": "cartProduct"
+    },
+    {
+      "id": 15,
+      "kind": "CallSite",
+      "label": "assertEquals()",
+      "line": 23,
+      "caller": "testConstructorAndGetters (L9)",
+      "name": "assertEquals",
+      "receiver": ""
+    },
+    {
+      "id": 16,
+      "kind": "CallSite",
+      "label": "cartProduct.getCart()",
+      "line": 23,
+      "caller": "testConstructorAndGetters (L9)",
+      "name": "getCart",
+      "receiver": "cartProduct"
+    },
+    {
+      "id": 17,
+      "kind": "CallSite",
+      "label": "assertEquals()",
+      "line": 24,
+      "caller": "testConstructorAndGetters (L9)",
+      "name": "assertEquals",
+      "receiver": ""
+    },
+    {
+      "id": 18,
+      "kind": "CallSite",
+      "label": "cartProduct.getProduct()",
+      "line": 24,
+      "caller": "testConstructorAndGetters (L9)",
+      "name": "getProduct",
+      "receiver": "cartProduct"
+    },
+    {
+      "id": 19,
+      "kind": "CallSite",
+      "label": "cart.setId()",
+      "line": 32,
+      "caller": "testSetters (L28)",
+      "name": "setId",
+      "receiver": "cart"
+    },
+    {
+      "id": 20,
+      "kind": "CallSite",
+      "label": "product.setId()",
+      "line": 35,
+      "caller": "testSetters (L28)",
+      "name": "setId",
+      "receiver": "product"
+    },
+    {
+      "id": 21,
+      "kind": "CallSite",
+      "label": "cartProduct.setCart()",
+      "line": 37,
+      "caller": "testSetters (L28)",
+      "name": "setCart",
+      "receiver": "cartProduct"
+    },
+    {
+      "id": 22,
+      "kind": "CallSite",
+      "label": "cartProduct.setProduct()",
+      "line": 38,
+      "caller": "testSetters (L28)",
+      "name": "setProduct",
+      "receiver": "cartProduct"
+    },
+    {
+      "id": 23,
+      "kind": "CallSite",
+      "label": "cartProduct.setId()",
+      "line": 39,
+      "caller": "testSetters (L28)",
+      "name": "setId",
+      "receiver": "cartProduct"
+    },
+    {
+      "id": 24,
+      "kind": "CallSite",
+      "label": "cart.getId()",
+      "line": 39,
+      "caller": "testSetters (L28)",
+      "name": "getId",
+      "receiver": "cart"
+    },
+    {
+      "id": 25,
+      "kind": "CallSite",
+      "label": "product.getId()",
+      "line": 39,
+      "caller": "testSetters (L28)",
+      "name": "getId",
+      "receiver": "product"
+    },
+    {
+      "id": 26,
+      "kind": "CallSite",
+      "label": "assertEquals()",
+      "line": 41,
+      "caller": "testSetters (L28)",
+      "name": "assertEquals",
+      "receiver": ""
+    },
+    {
+      "id": 27,
+      "kind": "CallSite",
+      "label": "cartProduct.getId().getCartId()",
+      "line": 41,
+      "caller": "testSetters (L28)",
+      "name": "getCartId",
+      "receiver": "cartProduct.getId()"
+    },
+    {
+      "id": 28,
+      "kind": "CallSite",
+      "label": "cartProduct.getId()",
+      "line": 41,
+      "caller": "testSetters (L28)",
+      "name": "getId",
+      "receiver": "cartProduct"
+    },
+    {
+      "id": 29,
+      "kind": "CallSite",
+      "label": "assertEquals()",
+      "line": 42,
+      "caller": "testSetters (L28)",
+      "name": "assertEquals",
+      "receiver": ""
+    },
+    {
+      "id": 30,
+      "kind": "CallSite",
+      "label": "cartProduct.getId().getProductId()",
+      "line": 42,
+      "caller": "testSetters (L28)",
+      "name": "getProductId",
+      "receiver": "cartProduct.getId()"
+    },
+    {
+      "id": 31,
+      "kind": "CallSite",
+      "label": "cartProduct.getId()",
+      "line": 42,
+      "caller": "testSetters (L28)",
+      "name": "getId",
+      "receiver": "cartProduct"
+    },
+    {
+      "id": 32,
+      "kind": "CallSite",
+      "label": "assertEquals()",
+      "line": 43,
+      "caller": "testSetters (L28)",
+      "name": "assertEquals",
+      "receiver": ""
+    },
+    {
+      "id": 33,
+      "kind": "CallSite",
+      "label": "cartProduct.getCart()",
+      "line": 43,
+      "caller": "testSetters (L28)",
+      "name": "getCart",
+      "receiver": "cartProduct"
+    },
+    {
+      "id": 34,
+      "kind": "CallSite",
+      "label": "assertEquals()",
+      "line": 44,
+      "caller": "testSetters (L28)",
+      "name": "assertEquals",
+      "receiver": ""
+    },
+    {
+      "id": 35,
+      "kind": "CallSite",
+      "label": "cartProduct.getProduct()",
+      "line": 44,
+      "caller": "testSetters (L28)",
+      "name": "getProduct",
+      "receiver": "cartProduct"
+    }
+  ],
+  "edges": [
+    {
+      "source": 0,
+      "target": 1,
+      "relation": "DECLARES"
+    },
+    {
+      "source": 0,
+      "target": 2,
+      "relation": "DECLARES"
+    },
+    {
+      "source": 0,
+      "target": 3,
+      "relation": "IMPORTS"
+    },
+    {
+      "source": 0,
+      "target": 4,
+      "relation": "IMPORTS"
+    },
+    {
+      "source": 1,
+      "target": 5,
+      "relation": "REFERENCES"
+    },
+    {
+      "source": 1,
+      "target": 6,
+      "relation": "REFERENCES"
+    },
+    {
+      "source": 1,
+      "target": 7,
+      "relation": "REFERENCES"
+    },
+    {
+      "source": 1,
+      "target": 8,
+      "relation": "REFERENCES"
+    },
+    {
+      "source": 1,
+      "target": 9,
+      "relation": "REFERENCES"
+    },
+    {
+      "source": 1,
+      "target": 10,
+      "relation": "REFERENCES"
+    },
+    {
+      "source": 1,
+      "target": 11,
+      "relation": "REFERENCES"
+    },
+    {
+      "source": 1,
+      "target": 12,
+      "relation": "REFERENCES"
+    },
+    {
+      "source": 1,
+      "target": 13,
+      "relation": "REFERENCES"
+    },
+    {
+      "source": 1,
+      "target": 14,
+      "relation": "REFERENCES"
+    },
+    {
+      "source": 1,
+      "target": 15,
+      "relation": "REFERENCES"
+    },
+    {
+      "source": 1,
+      "target": 16,
+      "relation": "REFERENCES"
+    },
+    {
+      "source": 1,
+      "target": 17,
+      "relation": "REFERENCES"
+    },
+    {
+      "source": 1,
+      "target": 18,
+      "relation": "REFERENCES"
+    },
+    {
+      "source": 2,
+      "target": 19,
+      "relation": "REFERENCES"
+    },
+    {
+      "source": 2,
+      "target": 20,
+      "relation": "REFERENCES"
+    },
+    {
+      "source": 2,
+      "target": 21,
+      "relation": "REFERENCES"
+    },
+    {
+      "source": 2,
+      "target": 22,
+      "relation": "REFERENCES"
+    },
+    {
+      "source": 2,
+      "target": 23,
+      "relation": "REFERENCES"
+    },
+    {
+      "source": 2,
+      "target": 24,
+      "relation": "REFERENCES"
+    },
+    {
+      "source": 2,
+      "target": 25,
+      "relation": "REFERENCES"
+    },
+    {
+      "source": 2,
+      "target": 26,
+      "relation": "REFERENCES"
+    },
+    {
+      "source": 2,
+      "target": 27,
+      "relation": "REFERENCES"
+    },
+    {
+      "source": 2,
+      "target": 28,
+      "relation": "REFERENCES"
+    },
+    {
+      "source": 2,
+      "target": 29,
+      "relation": "REFERENCES"
+    },
+    {
+      "source": 2,
+      "target": 30,
+      "relation": "REFERENCES"
+    },
+    {
+      "source": 2,
+      "target": 31,
+      "relation": "REFERENCES"
+    },
+    {
+      "source": 2,
+      "target": 32,
+      "relation": "REFERENCES"
+    },
+    {
+      "source": 2,
+      "target": 33,
+      "relation": "REFERENCES"
+    },
+    {
+      "source": 2,
+      "target": 34,
+      "relation": "REFERENCES"
+    },
+    {
+      "source": 2,
+      "target": 35,
+      "relation": "REFERENCES"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><title>Graph Studio · Code explorer</title>
+<style>
+body{background:#101925;color:#e9f1ff;font:16px system-ui;margin:4% auto;width:91%;max-width:1150px}
+header,main{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between}small,b{color:#65dfbe}input,select,button,article{font:inherit;border:1px solid #34495e;background:#182739;color:inherit;border-radius:9px;padding:12px;max-width:100%}
+button{cursor:pointer;text-align:left;overflow-wrap:anywhere}button:hover{border-color:#65dfbe}
+main{align-items:start;margin-top:24px}aside{flex:1;min-width:240px}article{flex:2;min-width:260px}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#bdd3ea}section{display:grid;gap:6px;max-height:65vh;overflow:auto;margin-top:12px}article section{max-height:42vh}
+</style>
+<header><div><small>GRAPH STUDIO / OFFLINE</small><h1>Code explorer</h1></div><span id="stats"></span></header>
+<main><aside><input id="search" placeholder="Search names or code"><p><select id="kind"></select></p><section id="list"></section></aside>
+<article><button id="back">← Back</button><h2 id="title"></h2><select id="rel"></select><section id="links"></section><details><summary>Node properties</summary><pre id="props"></pre></details></article></main>
+<script>
+const {nodes,edges}=GRAPH_DATA;
+const $=id=>document.getElementById(id), ids=Object.keys(nodes), stack=[], adj=new Map(ids.map(i=>[i,[]]));
+for(const [k,rows] of Object.entries(edges))for(const {a,b} of rows){adj.get(a).push(['→ '+k,b]);adj.get(b).push(['← '+k,a])}
+$('stats').textContent=ids.length+' nodes  ·  '+Object.values(edges).flat().length+' relationships';
+function label(i){const [k,p]=nodes[i];return k+' · '+(p.receiver?p.receiver+'.':'')+(p.NAME||p.name||p.CODE||p.url||p.text||i)+(p.line?'  L'+p.line:'')}
+function row(parent,i,prefix=''){let b=document.createElement('button');b.textContent=prefix+label(i);b.onclick=()=>show(i);$(parent).append(b)}
+function show(i){stack.push(i);$('title').textContent=label(i);$('props').textContent=JSON.stringify(nodes[i][1],null,2);
+let a=adj.get(i),r=$('rel');r.replaceChildren(new Option('All connections',''));for(let k of new Set(a.map(x=>x[0])))r.add(new Option(k,k));
+r.value=a.some(x=>x[0]=='→ INVOKES')?'→ INVOKES':'';
+r.onchange=()=>{$('links').replaceChildren();for(let [k,j] of a)if(!r.value||k==r.value)row('links',j,k+'   ')};r.onchange()}
+$('back').onclick=()=>{if(stack.length>1){stack.pop();show(stack.pop())}}
+for(let k of ['Test methods','All nodes',...new Set(ids.map(i=>nodes[i][0]))])$('kind').add(new Option(k,k));
+function filter(){$('list').replaceChildren();for(let i of ids){let [k,p]=nodes[i],v=$('kind').value;if((v=='All nodes'||v==k||v=='Test methods'&&p.test)&&(label(i)+' '+(p.CODE||'')).toLowerCase().includes($('search').value.toLowerCase()))row('list',i)}}
+$('search').oninput=$('kind').onchange=filter;filter();show(ids.find(i=>nodes[i][1].test));
+</script>

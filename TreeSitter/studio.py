@@ -2,6 +2,7 @@
 import sys
 from bridge import BASE, ROOT, VIEWS, DEFAULT_URL, saved, describe, run_parser
 from desktop import Studio, Worker, launch
+from knowledge import Knowledge
 from PySide6.QtWidgets import (QTabWidget, QDialog, QFormLayout, QComboBox, QLineEdit,
                                QDialogButtonBox, QMessageBox)
 
@@ -119,6 +120,7 @@ def start():
     tabs.setStyleSheet('QTabBar::tab { padding:11px 36px; font-weight:bold; } QTabBar::tab:selected { background:#543391; color:white; }')
     tabs.addTab(joern,'Joern  /  Program analysis')
     tabs.addTab(SyntaxStudio(),'Tree-sitter  /  Java syntax')
+    tabs.addTab(Knowledge(),'Knowledge Graph')
     tabs.resize(1260,830)
     tabs.setCurrentIndex(1)
     tabs.currentChanged.connect(lambda i: tabs.widget(i).canvas.fit())

@@ -5,6 +5,20 @@ import shutil
 import sys
 from pathlib import Path
 
+if __name__ == '__main__':
+    from importlib.util import find_spec
+    python = Path(__file__).resolve().parent / '.venv' / 'Scripts' / 'python.exe'
+    if find_spec('PySide6') is None and python.exists() and python.parent.parent != Path(sys.prefix):
+        import subprocess
+        sys.exit(subprocess.call([str(python), *sys.argv]))
+
+# The combined window imports this module for the shared Studio widgets.
+if __name__ == '__main__' and '--joern-only' not in sys.argv:
+    sys.path.insert(0, str(Path(__file__).resolve().parent / 'TreeSitter'))
+    from studio import start
+    app, tabs = start()
+    sys.exit(app.exec())
+
 from PySide6.QtCore import Qt, QThread, Signal
 from PySide6.QtGui import QPainter, QFont
 from PySide6.QtSvg import QSvgRenderer

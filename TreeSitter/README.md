@@ -1,6 +1,6 @@
 ﻿# Graph Studio Plus
 
-Double-click **Graph Studio Plus.cmd** here to use the desktop tabs. The original launcher in the parent folder still opens Joern alone. For the optional web version, run **Graph Studio Web.cmd** and visit http://127.0.0.1:8502. Stop the web server with Ctrl+C.
+Double-click **Graph Studio Plus.cmd** here or **Graph Studio.cmd** in the parent folder to use both desktop tabs. From the parent folder, run `python desktop.py` for both tabs or `python desktop.py --joern-only` for Joern alone. For the optional web version, run **Graph Studio Web.cmd** and visit http://127.0.0.1:8502. Stop the web server with Ctrl+C.
 
 ## Try it
 

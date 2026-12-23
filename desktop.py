@@ -27,10 +27,12 @@ from PySide6.QtWidgets import (
     QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, QLabel,
     QListWidget, QPushButton, QComboBox, QGraphicsScene, QGraphicsView,
     QFileDialog, QPlainTextEdit, QDialog, QLineEdit, QMessageBox, QDialogButtonBox,
-    QFormLayout, QCheckBox
+    QFormLayout, QCheckBox, QMenu, QTextBrowser
 )
 from theme import graph_theme
-from engine import ROOT, DEFAULT_URL, TYPES, extract
+from engine import ROOT, DEFAULT_URL, TYPES, extract, render_preview
+from graph_quality import FILTERS, METHOD_VIEWS, inventory, visible, summary, quality_html, explanation
+from collections import Counter
 
 GUIDES = {
     'ast': ('Abstract syntax', 'Start at the method. Follow branches down to see how statements, calls and arguments fit together.'),
@@ -87,7 +89,18 @@ def button(text, action):
     return b
 
 
+class PreviewWorker(QThread):
+    failed = Signal(str)
+
+    def run(self):
+        try:
+            render_preview(self.path)
+        except Exception as exc:
+            self.failed.emit(str(exc))
+
+
 class Studio(QMainWindow):
+    joern_view = True
     def __init__(self):
         super().__init__()
         self.setWindowTitle('Graph Studio  /  Java')
@@ -98,12 +111,12 @@ class Studio(QMainWindow):
         row.setContentsMargins(0, 0, 0, 0)
         rail = QWidget()
         rail.setObjectName('rail')
-        rail.setFixedWidth(260)
+        rail.setFixedWidth(272)
         row.addWidget(rail)
         side = QVBoxLayout(rail)
         side.setContentsMargins(16, 24, 16, 20)
         side.setSpacing(14)
-        brand = QLabel('Graph Studio')
+        brand = QLabel('Analysis workspace')
         brand.setObjectName('brand')
         side.addWidget(brand)
         self.new = button('+  New analysis', self.analyze)
@@ -130,14 +143,39 @@ class Studio(QMainWindow):
         self.guide.setObjectName('guide')
         main.addWidget(self.title)
         main.addWidget(self.guide)
+        self.inventory_job = None
+        self.catalog = ({},{},[])
+        self.entries = {}
+        self.filter_options = {}
+        self.preview = button("Render preview", self.render_selected)
+        self.preview.hide()
+        if self.joern_view:
+            tools = QHBoxLayout()
+            self.filter_button = QPushButton("Filters")
+            menu = QMenu(self.filter_button)
+            for name, text in FILTERS.items():
+                action = menu.addAction(text)
+                action.setCheckable(True)
+                action.setChecked(name == "SOURCE_METHOD")
+                action.toggled.connect(self.load)
+                self.filter_options[name] = action
+            self.filter_button.setMenu(menu)
+            tools.addWidget(self.filter_button)
+            self.showing = QLabel()
+            self.showing.setWordWrap(True)
+            self.showing.setObjectName("guide")
+            tools.addWidget(self.showing, 1)
+            tools.addWidget(button("Graph quality", self.show_quality))
+            main.addLayout(tools)
         bar = QHBoxLayout()
         main.addLayout(bar)
         self.files = QComboBox()
         self.files.setMinimumContentsLength(14)
         self.files.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
         bar.addWidget(self.files, 1)
+        bar.addWidget(self.preview)
         self.canvas = Canvas()
-        for label, action in [('−',lambda: self.canvas.zoom(.8)),('+',lambda: self.canvas.zoom(1.25)),('Read',self.canvas.read_size),('Fit',self.canvas.fit),('Save as…',self.save)]:
+        for label, action in [('−',lambda: self.canvas.zoom(.8)),('+',lambda: self.canvas.zoom(1.25)),('Actual size',self.canvas.read_size),('Fit',self.canvas.fit),('Save as…',self.save)]:
             bar.addWidget(button(label, action))
         main.addWidget(self.canvas, 1)
         self.info = QLabel()
@@ -166,37 +204,119 @@ class Studio(QMainWindow):
         previous = self.files.currentText()
         self.files.blockSignals(True)
         self.files.clear()
-        if job:
-            for path in sorted((job/'graphs'/key).rglob('*.dot'), key=lambda f: (len(f.stem.split('-')[0]),f.name)):
-                with path.open(encoding='utf8',errors='replace') as stream:
-                    name = re.search(r'digraph "([^"]+)"', stream.readline())
-                self.files.addItem(html.unescape(name[1]) if name else path.name, path)
+        if job != self.inventory_job:
+            self.catalog = inventory(job) if job else ({},{},[])
+            self.inventory_job = job
+        self.entries = {f:e for f,e in self.catalog[0].items() if f.parent.name==key}
+        enabled = {name for name,action in self.filter_options.items() if action.isChecked()}
+        self.filter_button.setVisible(key in METHOD_VIEWS)
+        hidden = Counter()
+        for path, entry in sorted(self.entries.items(), key=lambda pair:(len(pair[0].stem.split('-')[0]),pair[0].name)):
+            if not visible(entry,enabled):
+                reason=entry["content"] if entry["content"] in ("EMPTY","PARSE_ERROR") else entry["method_category"]
+                hidden[reason]+=1
+                continue
+            name=entry["title"]
+            if entry["method_category"]:
+                name += "   ·   " + entry["method_category"].lower().replace("_"," ")
+                if entry.get("line"):
+                    name+=f"   L{entry['line']}"
+                if entry["content"]!="NON_EMPTY":
+                    name+="   ·   "+entry["content"].lower().replace("_"," ")
+            self.files.addItem(name,path)
+            self.files.setItemData(self.files.count()-1,str(path),Qt.ItemDataRole.ToolTipRole)
+        text=f"Showing {self.files.count()} of {len(self.entries)} graph entries"
+        if hidden:
+            text+="   ·   Hidden: "+", ".join(f"{k.lower().replace('_',' ')} ({v})" for k,v in hidden.items())
+        self.showing.setText(text)
         self.files.setCurrentText(previous)
         self.files.blockSignals(False)
+        self.draw()
+
+    def show_quality(self):
+        dialog=QDialog(self)
+        dialog.setWindowTitle("Graph quality")
+        dialog.resize(960,620)
+        report=QTextBrowser()
+        report.setHtml(quality_html(summary(*self.catalog)))
+        QVBoxLayout(dialog).addWidget(report)
+        dialog.exec()
+
+    def render_selected(self):
+        path=self.files.currentData()
+        if not path or (hasattr(self,'worker') and self.worker.isRunning()):
+            return
+        self.worker=PreviewWorker(self)
+        self.worker.path=path
+        self.preview.setEnabled(False)
+        self.new.setEnabled(False)
+        self.info.setText("Rendering the selected DOT file…")
+        self.worker.failed.connect(self.statusBar().showMessage)
+        self.worker.finished.connect(self.preview_finished)
+        self.worker.start()
+
+    def preview_finished(self):
+        self.preview.setEnabled(True)
+        self.new.setEnabled(True)
+        path=self.worker.path
+        if path in self.catalog[0]:
+            self.catalog[0][path]["svg"]=path.with_suffix(".svg").exists()
         self.draw()
 
     def draw(self):
         scene = self.canvas.scene()
         scene.clear()
         path = self.files.currentData()
+        self.preview.hide()
+        def notice(text):
+            self.info.setText(text)
+            message=scene.addText(text)
+            message.setTextWidth(460)
+            message.setDefaultTextColor(Qt.GlobalColor.white)
+            self.canvas.resetTransform()
+            self.canvas.setSceneRect(message.boundingRect())
+        job=self.jobs.currentData()
         if not path:
-            self.info.setText('No graph available. Start a new analysis or check the extraction report.')
-            return
+            if not self.joern_view or not job:
+                return notice("No graph available. Start a new analysis or check the extraction report.")
+            key=list(GUIDES)[self.nav.currentRow()]
+            if self.entries:
+                if all(e["content"]=="PARSE_ERROR" for e in self.entries.values()):
+                    return notice("Graph parsing failed. Choose Filters and Show all to inspect the errors.")
+                if all(e["content"]=="EMPTY" for e in self.entries.values()):
+                    return notice("No control dependencies were exported for these methods." if key=="cdg" else "The exported graphs contain no nodes or edges.")
+                return notice("No graphs match the filters. Choose Filters and Show all to inspect hidden entries.")
+            meta=json.loads((job/"manifest.json").read_bytes())
+            warning=next((w for w in meta.get("warnings",[]) if w.lower().startswith(key+":") or (key.endswith("_graph") and w.startswith("Derived graphs:"))),None)
+            if warning:
+                return notice(("Unsupported graph. " if "unsupported" in warning.lower() else "Graph generation failed. ")+warning[:160])
+            return notice("Missing graph. No DOT export was found for this view.")
+        entry=self.entries.get(path)
+        if entry:
+            reason=explanation(entry)
+            if reason:
+                if entry["content"]=="EMPTY" and path.parent.name=="cdg":
+                    reason="No control dependencies were exported for this method."
+                return notice(reason)
         svg = path.with_suffix('.svg')
         if not svg.exists():
-            self.info.setText('Preview skipped or failed. Save the DOT file or check the report.')
-            return
+            self.preview.show()
+            if entry and entry.get("render_status")=="failed":
+                return notice("Preview generation failed. Retry with Render preview or inspect the extraction report.")
+            return notice("DOT evidence is available. Select Render preview to display it.")
         data = svg.read_bytes()
         nodes, edges = (data.count(tag) for tag in (b'class="node"',b'class="edge"'))
         if not nodes:
             message = scene.addText('No control dependencies exported for this method.' if path.parent.name=='cdg' else 'No nodes exported for this method.')
+            message.setDefaultTextColor(Qt.GlobalColor.white)
             self.canvas.resetTransform()
             self.canvas.setSceneRect(message.boundingRect())
             self.info.setText('Empty graph · Joern exported no nodes for this method.')
             return
         item = QGraphicsSvgItem()
         renderer = QSvgRenderer(item)
-        renderer.load(graph_theme(data))
+        if not renderer.load(graph_theme(data)):
+            return notice("Unsupported or damaged SVG preview. The DOT file is still available.")
         item.setSharedRenderer(renderer)
         item.setCacheMode(item.CacheMode.NoCache)
         scene.addItem(item)
@@ -283,7 +403,7 @@ class Studio(QMainWindow):
 def launch():
     app = QApplication(sys.argv)
     app.setStyle('Fusion')
-    app.setStyleSheet((ROOT/'desktop.qss').read_text(encoding='utf8'))
+    app.setStyleSheet((ROOT/'desktop.qss').read_text(encoding='utf-8-sig').replace('ASSETS', (ROOT/'assets').as_posix()))
     window = Studio()
     window.show()
     window.canvas.fit()

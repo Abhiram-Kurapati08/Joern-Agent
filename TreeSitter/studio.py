@@ -1,4 +1,4 @@
-﻿import json
+import json
 import sys
 from bridge import BASE, ROOT, VIEWS, DEFAULT_URL, saved, describe, run_parser
 from desktop import Studio, Worker, launch
@@ -16,6 +16,7 @@ class SyntaxWorker(Worker):
 
 
 class SyntaxStudio(Studio):
+    joern_view = False
     def __init__(self):
         super().__init__()
         self.nav.blockSignals(True)
@@ -68,7 +69,7 @@ class SyntaxStudio(Studio):
 
     def analyze(self):
         dialog = QDialog(self)
-        dialog.setWindowTitle('Tree-sitter  /  Java syntax')
+        dialog.setWindowTitle('Tree-sitter')
         form = QFormLayout(dialog)
         source = QComboBox()
         source.addItem('Public GitHub repository', None)
@@ -116,14 +117,39 @@ def start():
     app, joern = launch()
     joern.hide()
     tabs = Engines()
-    tabs.setWindowTitle('Graph Studio  /  Choose an analysis engine')
-    tabs.setStyleSheet('QTabBar::tab { padding:11px 36px; font-weight:bold; } QTabBar::tab:selected { background:#543391; color:white; }')
-    tabs.addTab(joern,'Joern  /  Program analysis')
-    tabs.addTab(SyntaxStudio(),'Tree-sitter  /  Java syntax')
+    from PySide6.QtCore import Qt
+    from PySide6.QtGui import QIcon
+    from PySide6.QtWidgets import QWidget, QHBoxLayout, QLabel
+    tabs.setWindowTitle('Graph Studio  /  Java analysis')
+    tabs.setObjectName('engines')
+    logo = QIcon(str(ROOT/'assets/studio.svg'))
+    tabs.setWindowIcon(logo)
+    brand = QWidget()
+    header = QHBoxLayout(brand)
+    header.setContentsMargins(20, 0, 10, 13)
+    mark = QLabel()
+    mark.setPixmap(logo.pixmap(29, 29))
+    header.addWidget(mark)
+    name = QLabel('Graph Studio')
+    name.setObjectName('brand')
+    header.addWidget(name)
+    tabs.setCornerWidget(brand, Qt.Corner.TopLeftCorner)
+    tabs.addTab(joern,'Joern')
+    tabs.addTab(SyntaxStudio(),'Tree-sitter')
     tabs.addTab(Knowledge(),'Knowledge Graph')
+    from ContextEngineering.ui.normalization_tab import NormalizationTab
+    normalization = NormalizationTab()
+    tabs.addTab(normalization,'Graph Normalization')
+    from ContextEngineering.ui.catalog_tab import CatalogTab
+    tabs.addTab(CatalogTab(),'Catalog && Search')
+    tabs.currentChanged.connect(lambda i: normalization.refresh() if tabs.widget(i) is normalization else None)
     tabs.resize(1260,830)
     tabs.setCurrentIndex(1)
-    tabs.currentChanged.connect(lambda i: tabs.widget(i).canvas.fit())
+    def fit_graph(i):
+        canvas = getattr(tabs.widget(i), 'canvas', None)
+        if canvas is not None:
+            canvas.fit()
+    tabs.currentChanged.connect(fit_graph)
     tabs.show()
     tabs.currentWidget().canvas.fit()
     return app,tabs

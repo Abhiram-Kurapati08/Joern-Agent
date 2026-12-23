@@ -21,9 +21,27 @@ if 'job' in st.session_state:
     job=Path(st.session_state.job); manifest=json.loads((job/'manifest.json').read_text())
     st.json(manifest)
     st.code(next((job/'input').glob('*.java')).read_text(encoding='utf-8',errors='replace'),language='java')
-    files=sorted((job/'graphs').rglob('*.svg'))
+    from graph_quality import inventory, FILTERS, visible, explanation, summary
+    rows,methods,issues=inventory(job)
+    enabled=st.multiselect("Method filters",list(FILTERS),default=["SOURCE_METHOD"],format_func=FILTERS.get)
+    files=[p for p,e in rows.items() if visible(e,enabled)]
+    st.caption(f"Showing {len(files)} of {len(rows)} graph entries")
+    with st.expander("Graph quality summary"):
+        st.json(summary(rows,methods,issues))
     if files:
-        f=st.selectbox('Graph to view',files,format_func=lambda p:str(p.relative_to(job/'graphs')))
-        st.image(graph_theme(f.read_bytes()).decode('utf8')); st.download_button('Download SVG',f.read_bytes(),f.name,'image/svg+xml')
-        st.download_button('Download DOT',f.with_suffix('.dot').read_bytes(),f.with_suffix('.dot').name)
+        path=st.selectbox("Graph to view",files,format_func=lambda p:f"{p.parent.name.upper()} / {rows[p]['title']} / {p.name}")
+        f=path.with_suffix(".svg")
+        reason=explanation(rows[path])
+        if reason:
+            st.info("No control dependencies were exported for this method." if path.parent.name=="cdg" and rows[path]["content"]=="EMPTY" else reason)
+        else:
+            if not f.exists() and st.button("Render preview"):
+                try:
+                    render_preview(path,dot)
+                except Exception as exc:
+                    st.error(str(exc))
+            if f.exists():
+                st.image(graph_theme(f.read_bytes()).decode("utf8"))
+                st.download_button("Download SVG",f.read_bytes(),f.name,"image/svg+xml")
+        st.download_button("Download DOT",path.read_bytes(),path.name)
     st.caption('All output files: '+str(job))

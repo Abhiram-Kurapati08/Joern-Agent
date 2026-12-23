@@ -1,0 +1,5 @@
+# The desktop uses the base Python 3.14 interpreter for the search worker.
+# The existing TreeSitter environment supplies the Java parser.
+faiss-cpu==1.16.1
+torch==2.15.0
+transformers==5.27.0

@@ -115,25 +115,55 @@ def export_job(job,joern,dot,selected,progress,url,commit,filename,match):
         except Exception as e: report['warnings'].append(f'Derived graphs: {e}')
     return render(job,dot,progress,report,sorted(out.iterdir()))
 
-def render(job,dot,progress,report,folders):
-    for d in folders:
-        stats={'rendered':0,'empty':0,'failed':0,'skipped':0}
-        for f in sorted(d.glob('*.dot')):
-            progress('Rendering '+d.name+'/'+f.name)
-            if f.stat().st_size>2_000_000:
-                stats['skipped']+=1; continue
-            svg=f.with_suffix('.svg')
-            try:
-                run([dot,'-Ksfdp' if d.name=='cpg' else '-Kdot','-Gbgcolor=#f8fafc','-Gpad=0.35','-Gnodesep=0.42','-Granksep=0.7',
+def render_preview(f, dot="dot"):
+    """Only create a missing preview. Never replace an existing analysis file."""
+    from uuid import uuid4
+    d = f.parent
+    target = f.with_suffix(".svg")
+    if target.exists():
+        return target
+    svg = d / (uuid4().hex + ".tmp.svg")
+    try:
+        run([dot,'-Ksfdp' if d.name=='cpg' else '-Kdot','-Gbgcolor=#f8fafc','-Gpad=0.35','-Gnodesep=0.42','-Granksep=0.7',
                      '-Nfontname=Arial','-Nshape=box','-Nstyle=rounded,filled','-Nfillcolor=#e0f2fe',
                      '-Ncolor=#38a3c4','-Nfontcolor=#123456','-Nmargin=0.17,0.11',
                      '-Efontname=Arial','-Efontsize=11','-Ecolor=#637b99','-Efontcolor=#08665d','-Earrowsize=0.7','-Tsvg',f,'-o',svg],30)
-                tree=ET.parse(svg)
-                count=sum(e.get('class')=='node' for e in tree.iter())
+        ET.parse(svg)
+        if not target.exists():
+            svg.rename(target)
+        return target
+    finally:
+        svg.unlink(missing_ok=True)
+
+
+def render(job,dot,progress,report,folders):
+    from graph_quality import inventory, skip_reason, summary
+    joern = report.get("engine") != "Tree-sitter Java"
+    rows, methods, issues = inventory(job) if joern else ({},{},[])
+    for d in folders:
+        stats={'rendered':0,'empty':0,'failed':0,'skipped':0}
+        for f in sorted(d.glob('*.dot')):
+            entry=rows.get(f,{})
+            reason=skip_reason(entry) if entry else None
+            if reason or f.stat().st_size>2_000_000:
+                stats['skipped']+=1
+                entry.update(render_status="skipped",reason=reason or "SIZE_LIMIT")
+                if reason=="EMPTY":
+                    stats["empty"]+=1
+                continue
+            progress('Rendering '+d.name+'/'+f.name)
+            try:
+                svg=render_preview(f,dot)
+                count=sum(e.get('class')=='node' for e in ET.parse(svg).iter())
                 stats['empty' if count==0 else 'rendered']+=1
+                entry.update(render_status="rendered",svg=True)
             except Exception as e:
-                svg.unlink(missing_ok=True); stats['failed']+=1; report['warnings'].append(f'{f.name}: {e}')
+                stats['failed']+=1
+                entry.update(render_status="failed",reason=str(e))
+                report['warnings'].append(f'{f.name}: {e}')
         report['graphs'][d.name]=stats
+    if joern:
+        report["graph_quality"]=summary(rows,methods,issues)
+        report["previews"]={p.relative_to(job/"graphs").as_posix():e for p,e in rows.items()}
     (job/'manifest.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
     return job
-

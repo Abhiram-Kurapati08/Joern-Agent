@@ -2,9 +2,10 @@ import re
 
 # Only change SVG paint attributes in previews. Keep original exports intact.
 PALETTE = {
-    b'#f8fafc': b'#fffefa', b'#e0f2fe': b'#f1eaff',
-    b'#38a3c4': b'#976dc9', b'#123456': b'#34234d',
-    b'#637b99': b'#b55a34', b'#08665d': b'#853d22',
+    b'#ffd2c2': b'#783e32',
+    b'#f8fafc': b'#061923', b'#e0f2fe': b'#133949',
+    b'#38a3c4': b'#42ceab', b'#123456': b'#edf9ff',
+    b'#637b99': b'#789eaf', b'#08665d': b'#81eacc',
 }
 
 

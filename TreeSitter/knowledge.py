@@ -1,4 +1,4 @@
-﻿import hashlib
+import hashlib
 import json
 import subprocess
 import xml.etree.ElementTree as ET
@@ -109,7 +109,7 @@ def render(graph, focus):
     for e in graph['edges']:
         if e['source'] == focus:
             visible.add(e['target'])
-    lines = ['digraph KG { rankdir=LR; node [shape=box,fontname="Arial"]; edge [fontname="Arial",fontsize=10];']
+    lines = ['digraph KG { rankdir=LR; bgcolor="#061923"; node [shape=box,style="filled,rounded",fillcolor="#143b48",color="#41cca5",fontcolor="#efffff",fontname="Arial"]; edge [color="#7096a5",fontcolor="#9bdad7",fontname="Arial",fontsize=10];']
     for n in graph['nodes']:
         if n['id'] in visible:
             label = n['label']
@@ -130,6 +130,11 @@ class Knowledge(QWidget):
     def __init__(self):
         super().__init__()
         layout = QVBoxLayout(self)
+        layout.setContentsMargins(24, 18, 24, 18)
+        layout.setSpacing(12)
+        heading = QLabel('Knowledge graph')
+        heading.setObjectName('heading')
+        layout.addWidget(heading)
         bar = QHBoxLayout()
         layout.addLayout(bar)
         self.files, self.methods = QComboBox(), QComboBox()
@@ -137,11 +142,12 @@ class Knowledge(QWidget):
         bar.addWidget(self.methods, 1)
         self.canvas = Canvas()
         for title, action in [('Refresh', self.refresh), ('Fit', self.canvas.fit),
-                              ('Read', self.canvas.read_size), ('Export JSON', self.export)]:
+                              ('Actual size', self.canvas.read_size), ('Export JSON', self.export)]:
             button = QPushButton(title)
             button.clicked.connect(action)
             bar.addWidget(button)
         self.status = QLabel()
+        self.status.setObjectName('guide')
         self.status.setWordWrap(True)
         layout.addWidget(self.status)
         layout.addWidget(self.canvas, 1)

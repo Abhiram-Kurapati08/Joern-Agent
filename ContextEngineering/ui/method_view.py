@@ -30,9 +30,16 @@ class ResultRow(QStyledItemDelegate):
         painter.setPen(QColor('#75f4d0' if selected else '#edf7fa'))
         painter.drawText(box,Qt.AlignVCenter,QFontMetrics(font).elidedText(name,Qt.ElideRight,box.width()))
         painter.setFont(opt.font)
+        box.translate(0,box.height())
+        score=index.data(Qt.UserRole)
+        if score is not None:
+            label=f'FAISS  {score:.6f}'
+            painter.setPen(QColor('#75f4d0' if selected else '#89d7ff'))
+            painter.drawText(box,Qt.AlignRight|Qt.AlignVCenter,label)
+            box.setRight(box.right()-opt.fontMetrics.horizontalAdvance(label)-12)
         painter.setPen(QColor('#a8c5d1'))
-        painter.drawText(box.translated(0,box.height()),Qt.AlignVCenter,
-                         opt.fontMetrics.elidedText(detail,Qt.ElideMiddle,box.width()))
+        painter.drawText(box,Qt.AlignVCenter,
+                         opt.fontMetrics.elidedText(detail,Qt.ElideMiddle,max(0,box.width())))
         painter.restore()
 
 

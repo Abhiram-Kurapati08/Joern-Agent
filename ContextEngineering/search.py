@@ -64,16 +64,16 @@ def encode(path,docs,tokenizer,encoder,device):
             batches.append(torch.nn.functional.normalize(v.float(),dim=1))
     return torch.cat(batches).contiguous().cpu().numpy()
 
-def index(folder,force=False):
+def index(folder,force=False,dense_only=False):
     import faiss
     dest=folder/'catalog'
     path=model_path()
     stamp=hashlib.sha256((folder/'normalized_graph.json').read_bytes()).hexdigest()
     meta=dest/'function_id_mapping.json'
     key=str(path.parents[1].name)+'/'+path.name
-    if not force and all((dest/f).exists() for f in ['function_id_mapping.json','function_catalog.json','bm25.json','vectors.faiss']):
+    if not force and (dense_only or (dest/'bm25.json').exists()) and all((dest/f).exists() for f in ['function_id_mapping.json','function_catalog.json','vectors.faiss']):
         info=read(meta)
-        if (info['model']==key and info['graph_sha256']==stamp
+        if ((dense_only or info.get('has_keyword_index',True)) and info['model']==key and info['graph_sha256']==stamp
                 and info.get('catalog_version')==VERSION
                 and info.get('catalog_hash')==hashlib.sha256((dest/'function_catalog.json').read_bytes()).hexdigest()):
             return info
@@ -83,15 +83,15 @@ def index(folder,force=False):
         title=' '.join(tokens(r['name']))
         calls=' '.join(dict.fromkeys(c['name'] for c in r['calls']))
         docs.append(title+' . '+r['class_name']+' . '+r['signature']+' . '+' '.join(tokens(calls))[:300]+' . '+r['source'])
-        counts.append(Counter(tokens((title+' ')*3+r['source'])))
+        if not dense_only: counts.append(Counter(tokens((title+' ')*3+r['source'])))
     x=vectors(path,docs)
     db=faiss.IndexFlatIP(x.shape[1])
     db.add(x)
     tmp=dest/'vectors.tmp'
     tmp.write_bytes(faiss.serialize_index(db).tobytes())
     tmp.replace(dest/'vectors.faiss')
-    save(dest/'bm25.json',counts)
-    info=dict(function_ids=[r['function_id'] for r in rows],model=key,graph_sha256=stamp,dimensions=x.shape[1],
+    if not dense_only: save(dest/'bm25.json',counts)
+    info=dict(has_keyword_index=not dense_only,function_ids=[r['function_id'] for r in rows],model=key,graph_sha256=stamp,dimensions=x.shape[1],
               catalog_version=VERSION,catalog_hash=hashlib.sha256((dest/'function_catalog.json').read_bytes()).hexdigest())
     save(meta,info)
     return info
@@ -108,10 +108,58 @@ def bm25(counts,query):
             scores[i]+=weight*tf*2.2/(tf+1.2*(.25+.75*sizes[i]/avg))
     return scores
 
+def bundle(graph, ids, seed, score, limit=10):
+    """Traverse one local call hop in either direction and shared external references."""
+    nodes={n['node_id']:n for n in graph['nodes']}
+    if seed not in nodes:
+        raise ValueError('Seed missing from normalized graph. Rebuild the catalog.')
+    owners={}
+    for e in graph['edges']:
+        if e['edge_type']=='CONTAINS_CALL' and e['resolution_status']=='resolved' and e['source'] in ids:
+            owners.setdefault(e['target'],set()).add(e['source'])
+    outgoing={i:{} for i in ids}
+    for e in graph['edges']:
+        if e['edge_type']!='CALLS': continue
+        a,b=e['source'],e['target']
+        if a not in ids:
+            candidates=owners.get(a,set())
+            if len(candidates)!=1:continue
+            a=next(iter(candidates))
+        if a==b or b not in nodes:continue
+        resolved=e['resolution_status']=='resolved'
+        if b in ids and not resolved:continue
+        if b not in ids and nodes[b]['node_type']!='EXTERNAL_METHOD':continue
+        outgoing[a][b]=outgoing[a].get(b,False) or resolved
+    result=[dict(id=seed,role='Seed',bm25=score,reason=f'BM25 score {score:.4f}')]
+    candidates=[]
+    for other,targets in outgoing.items():
+        if other==seed:continue
+        direct=[]
+        if other in outgoing[seed]:direct.append('Callee')
+        if seed in targets:direct.append('Caller')
+        common=sorted(k for k in targets.keys() & outgoing[seed].keys() if k not in ids)
+        if not direct and not common:continue
+        labels=sorted({(nodes[k]['name'] or k)+'()'+('' if targets[k] and outgoing[seed][k] else ' (unresolved)') for k in common})
+        role=' + '.join(direct) or 'Shared reference'
+        why=['Called by seed' if d=='Callee' else 'Calls seed' for d in direct]
+        if labels:why.append('Both reference '+', '.join(labels))
+        candidates.append((not direct,-len(common),nodes[other].get('start_line') or 0,other,role,' · '.join(why)))
+    for _,_,_,other,role,reason in sorted(candidates)[:limit-1]:
+        result.append(dict(id=other,role=role,reason=reason))
+    return result
+
+def dense_hits(dest, ids, q, limit):
+    import faiss, numpy as np
+    db=faiss.deserialize_index(np.frombuffer((dest/'vectors.faiss').read_bytes(),dtype='uint8'))
+    if db.ntotal!=len(ids) or db.d!=q.shape[1] or db.metric_type!=faiss.METRIC_INNER_PRODUCT:
+        raise ValueError('FAISS index mismatch. Rebuild the index.')
+    scores,order=db.search(q,min(limit,len(ids)))
+    return [(ids[i],float(s)) for i,s in zip(order[0],scores[0]) if i>=0]
+
 def search(folders,query,mode='Hybrid'):
-    import faiss,numpy as np
     dense={}; counts=[]; ids=[]
-    q=vectors(model_path(),[query]) if mode!='Keyword' else None
+    scopes=[]
+    q=vectors(model_path(),[query]) if mode in ('Semantic','Hybrid') else None
     for folder in folders:
         dest=folder/'catalog'
         if q is None:
@@ -124,13 +172,17 @@ def search(folders,query,mode='Hybrid'):
             batch=index(folder)['function_ids']
             counts.extend(read(dest/'bm25.json'))
         ids.extend(batch)
+        if mode=='BM25 + Graph':scopes.append((folder,set(batch)))
         if q is not None:
-            db=faiss.deserialize_index(np.frombuffer((dest/'vectors.faiss').read_bytes(),dtype='uint8'))
-            scores,order=db.search(q,len(batch))
-            dense.update({batch[i]:float(s) for i,s in zip(order[0],scores[0])})
+            dense.update(dense_hits(dest,batch,q,len(batch)))
     if len(set(ids))!=len(ids): raise ValueError('Duplicate function IDs across runs')
     scores=Counter()
     lexical=dict(zip(ids,bm25(counts,query)))
+    if mode=='BM25 + Graph':
+        if not lexical or max(lexical.values())<=0:return []
+        seed=max(lexical,key=lexical.get)
+        folder,local=next(pair for pair in scopes if seed in pair[1])
+        return bundle(read(folder/'normalized_graph.json'),local,seed,lexical[seed])
     for values in [dense,lexical if mode!='Semantic' else {}]:
         for rank,k in enumerate(sorted(values,key=values.get,reverse=True),1):
             if values is dense or values[k]>0:
@@ -139,6 +191,9 @@ def search(folders,query,mode='Hybrid'):
 
 def handle(req):
     folders=[Path(p) for p in req['folders']]
+    if req['action'] in ('plan','seeds'):
+        from retrieval import retrieve
+        return retrieve(req, folders, sys.modules[__name__])
     if req['action']=='search':
         return search(folders,req['query'],req['mode'])
     if req['action']=='catalog':

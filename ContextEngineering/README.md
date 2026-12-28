@@ -137,3 +137,10 @@ If CUDA is unavailable the worker runs on CPU. To bypass the optional wheel enti
     python desktop.py
 
 Remove the variable from the session with Remove-Item Env:GRAPH_STUDIO_CPU to restore automatic device selection.
+## BM25 + Graph
+
+Select this mode in Catalog & Search and enter a code term. Switching modes repeats the same submitted query. Compare the seed with the first Keyword result. Both use the same BM25 term scoring across the selected catalogs. No positive match means no bundle.
+
+The graph worker runs independently of the embedding worker. It uses no vectors or model. The existing app still warms BGE-M3 in parallel for the other modes.
+
+The top scoring method is the seed. Within its normalized snapshot the worker follows resolved CALLS edges in either direction, including calls through uniquely owned CONTAINS_CALL sites. It also finds methods that reference the same external method node via a two-edge path. Shared references are weaker evidence and unresolved targets are labeled. Direct links take priority, followed by shared target count, then source order and ID. Up to nine neighbors accompany the seed. Select a row for the reason and source. Export JSON still exports the selected catalogs.

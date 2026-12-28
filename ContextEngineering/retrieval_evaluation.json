@@ -1,0 +1,946 @@
+[
+  {
+    "expected": "validateAdminCredentials",
+    "expected_id": "c6258c9409d8dbc5369bea541add63fcb10544d433eda93477ec197883c33eab",
+    "rank": 1,
+    "run_id": "20261228T053055Z-4e501f32cbaa",
+    "query": "Where is admin password checked?",
+    "scope": {
+      "repository": "FoodFrenzy",
+      "repository_version": "0005c9c085b45aa043efcd1c75b005c3ce1c9e52",
+      "repository_url": "https://github.com/scanurag/foodfrenzy",
+      "files": [
+        {
+          "source_file": "src/main/java/com/example/demo/services/AdminServices.java",
+          "sha256": "c2bfb38740caaa437591b63ebbeb27fa236e87e56b40884654654dbb86c3f5bc",
+          "run": "2402c04d31da5861-run6"
+        }
+      ]
+    },
+    "strategy": "BGE-M3 + FAISS",
+    "top_k": 3,
+    "candidate_count": 6,
+    "seeds": [
+      {
+        "rank": 1,
+        "function_id": "c6258c9409d8dbc5369bea541add63fcb10544d433eda93477ec197883c33eab",
+        "cosine": 0.684232234954834,
+        "source_file": "src/main/java/com/example/demo/services/AdminServices.java",
+        "name": "validateAdminCredentials",
+        "class_name": "AdminServices",
+        "signature": "public boolean validateAdminCredentials(String email, String password)",
+        "start_line": 49,
+        "end_line": 59
+      },
+      {
+        "rank": 2,
+        "function_id": "4c0fbc4e7b055bcd27ba3de0d72239e99b8f43ab775362aaa9dcd02a1a786591",
+        "cosine": 0.6294054985046387,
+        "source_file": "src/main/java/com/example/demo/services/AdminServices.java",
+        "name": "update",
+        "class_name": "AdminServices",
+        "signature": "public void update(Admin admin, int id)",
+        "start_line": 28,
+        "end_line": 39
+      },
+      {
+        "rank": 3,
+        "function_id": "619d774140b878a7082b34e88715b20da4fad2f95eedb0f095c63432007c8e66",
+        "cosine": 0.557668924331665,
+        "source_file": "src/main/java/com/example/demo/services/AdminServices.java",
+        "name": "getAdmin",
+        "class_name": "AdminServices",
+        "signature": "public Admin getAdmin(int id)",
+        "start_line": 24,
+        "end_line": 26
+      }
+    ],
+    "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  {
+    "expected": "update",
+    "expected_id": "4c0fbc4e7b055bcd27ba3de0d72239e99b8f43ab775362aaa9dcd02a1a786591",
+    "rank": 1,
+    "run_id": "20261228T053111Z-6e917dc15b35",
+    "query": "Which method changes the saved administrator password when it is not blank?",
+    "scope": {
+      "repository": "FoodFrenzy",
+      "repository_version": "0005c9c085b45aa043efcd1c75b005c3ce1c9e52",
+      "repository_url": "https://github.com/scanurag/foodfrenzy",
+      "files": [
+        {
+          "source_file": "src/main/java/com/example/demo/services/AdminServices.java",
+          "sha256": "c2bfb38740caaa437591b63ebbeb27fa236e87e56b40884654654dbb86c3f5bc",
+          "run": "2402c04d31da5861-run6"
+        }
+      ]
+    },
+    "strategy": "BGE-M3 + FAISS",
+    "top_k": 3,
+    "candidate_count": 6,
+    "seeds": [
+      {
+        "rank": 1,
+        "function_id": "4c0fbc4e7b055bcd27ba3de0d72239e99b8f43ab775362aaa9dcd02a1a786591",
+        "cosine": 0.5887932181358337,
+        "source_file": "src/main/java/com/example/demo/services/AdminServices.java",
+        "name": "update",
+        "class_name": "AdminServices",
+        "signature": "public void update(Admin admin, int id)",
+        "start_line": 28,
+        "end_line": 39
+      },
+      {
+        "rank": 2,
+        "function_id": "c6258c9409d8dbc5369bea541add63fcb10544d433eda93477ec197883c33eab",
+        "cosine": 0.5374243259429932,
+        "source_file": "src/main/java/com/example/demo/services/AdminServices.java",
+        "name": "validateAdminCredentials",
+        "class_name": "AdminServices",
+        "signature": "public boolean validateAdminCredentials(String email, String password)",
+        "start_line": 49,
+        "end_line": 59
+      },
+      {
+        "rank": 3,
+        "function_id": "8c639c8df9d78cfed85ff5324a1ec718fa90d3c2bc37da348d0e79d0e81fb203",
+        "cosine": 0.4764338731765747,
+        "source_file": "src/main/java/com/example/demo/services/AdminServices.java",
+        "name": "addAdmin",
+        "class_name": "AdminServices",
+        "signature": "public void addAdmin(Admin admin)",
+        "start_line": 45,
+        "end_line": 47
+      }
+    ],
+    "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  {
+    "expected": "getAll",
+    "expected_id": "4181c84460a323ec5565f9dd4ee7906f49c6f3be04d3e1f7d57021f15dc83e97",
+    "rank": 1,
+    "run_id": "20261228T053111Z-a497fd4ed2c1",
+    "query": "List all administrators",
+    "scope": {
+      "repository": "FoodFrenzy",
+      "repository_version": "0005c9c085b45aa043efcd1c75b005c3ce1c9e52",
+      "repository_url": "https://github.com/scanurag/foodfrenzy",
+      "files": [
+        {
+          "source_file": "src/main/java/com/example/demo/services/AdminServices.java",
+          "sha256": "c2bfb38740caaa437591b63ebbeb27fa236e87e56b40884654654dbb86c3f5bc",
+          "run": "2402c04d31da5861-run6"
+        }
+      ]
+    },
+    "strategy": "BGE-M3 + FAISS",
+    "top_k": 3,
+    "candidate_count": 6,
+    "seeds": [
+      {
+        "rank": 1,
+        "function_id": "4181c84460a323ec5565f9dd4ee7906f49c6f3be04d3e1f7d57021f15dc83e97",
+        "cosine": 0.5654600858688354,
+        "source_file": "src/main/java/com/example/demo/services/AdminServices.java",
+        "name": "getAll",
+        "class_name": "AdminServices",
+        "signature": "public List<Admin> getAll()",
+        "start_line": 20,
+        "end_line": 22
+      },
+      {
+        "rank": 2,
+        "function_id": "8c639c8df9d78cfed85ff5324a1ec718fa90d3c2bc37da348d0e79d0e81fb203",
+        "cosine": 0.4849158823490143,
+        "source_file": "src/main/java/com/example/demo/services/AdminServices.java",
+        "name": "addAdmin",
+        "class_name": "AdminServices",
+        "signature": "public void addAdmin(Admin admin)",
+        "start_line": 45,
+        "end_line": 47
+      },
+      {
+        "rank": 3,
+        "function_id": "619d774140b878a7082b34e88715b20da4fad2f95eedb0f095c63432007c8e66",
+        "cosine": 0.4751913845539093,
+        "source_file": "src/main/java/com/example/demo/services/AdminServices.java",
+        "name": "getAdmin",
+        "class_name": "AdminServices",
+        "signature": "public Admin getAdmin(int id)",
+        "start_line": 24,
+        "end_line": 26
+      }
+    ],
+    "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  {
+    "expected": "getAdmin",
+    "expected_id": "619d774140b878a7082b34e88715b20da4fad2f95eedb0f095c63432007c8e66",
+    "rank": 1,
+    "run_id": "20261228T053111Z-73d6cd36a97d",
+    "query": "Look up a single administrator by ID",
+    "scope": {
+      "repository": "FoodFrenzy",
+      "repository_version": "0005c9c085b45aa043efcd1c75b005c3ce1c9e52",
+      "repository_url": "https://github.com/scanurag/foodfrenzy",
+      "files": [
+        {
+          "source_file": "src/main/java/com/example/demo/services/AdminServices.java",
+          "sha256": "c2bfb38740caaa437591b63ebbeb27fa236e87e56b40884654654dbb86c3f5bc",
+          "run": "2402c04d31da5861-run6"
+        }
+      ]
+    },
+    "strategy": "BGE-M3 + FAISS",
+    "top_k": 3,
+    "candidate_count": 6,
+    "seeds": [
+      {
+        "rank": 1,
+        "function_id": "619d774140b878a7082b34e88715b20da4fad2f95eedb0f095c63432007c8e66",
+        "cosine": 0.6205790638923645,
+        "source_file": "src/main/java/com/example/demo/services/AdminServices.java",
+        "name": "getAdmin",
+        "class_name": "AdminServices",
+        "signature": "public Admin getAdmin(int id)",
+        "start_line": 24,
+        "end_line": 26
+      },
+      {
+        "rank": 2,
+        "function_id": "4c0fbc4e7b055bcd27ba3de0d72239e99b8f43ab775362aaa9dcd02a1a786591",
+        "cosine": 0.5558421015739441,
+        "source_file": "src/main/java/com/example/demo/services/AdminServices.java",
+        "name": "update",
+        "class_name": "AdminServices",
+        "signature": "public void update(Admin admin, int id)",
+        "start_line": 28,
+        "end_line": 39
+      },
+      {
+        "rank": 3,
+        "function_id": "0b9057fc6e43bebe3665d9931febe3531768aade97bf7d785ad883ed00b37bef",
+        "cosine": 0.5374553203582764,
+        "source_file": "src/main/java/com/example/demo/services/AdminServices.java",
+        "name": "delete",
+        "class_name": "AdminServices",
+        "signature": "public void delete(int id)",
+        "start_line": 41,
+        "end_line": 43
+      }
+    ],
+    "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  {
+    "expected": "delete",
+    "expected_id": "0b9057fc6e43bebe3665d9931febe3531768aade97bf7d785ad883ed00b37bef",
+    "rank": 1,
+    "run_id": "20261228T053111Z-4ed2475f909a",
+    "query": "Remove an administrator by ID",
+    "scope": {
+      "repository": "FoodFrenzy",
+      "repository_version": "0005c9c085b45aa043efcd1c75b005c3ce1c9e52",
+      "repository_url": "https://github.com/scanurag/foodfrenzy",
+      "files": [
+        {
+          "source_file": "src/main/java/com/example/demo/services/AdminServices.java",
+          "sha256": "c2bfb38740caaa437591b63ebbeb27fa236e87e56b40884654654dbb86c3f5bc",
+          "run": "2402c04d31da5861-run6"
+        }
+      ]
+    },
+    "strategy": "BGE-M3 + FAISS",
+    "top_k": 3,
+    "candidate_count": 6,
+    "seeds": [
+      {
+        "rank": 1,
+        "function_id": "0b9057fc6e43bebe3665d9931febe3531768aade97bf7d785ad883ed00b37bef",
+        "cosine": 0.6599889993667603,
+        "source_file": "src/main/java/com/example/demo/services/AdminServices.java",
+        "name": "delete",
+        "class_name": "AdminServices",
+        "signature": "public void delete(int id)",
+        "start_line": 41,
+        "end_line": 43
+      },
+      {
+        "rank": 2,
+        "function_id": "619d774140b878a7082b34e88715b20da4fad2f95eedb0f095c63432007c8e66",
+        "cosine": 0.5947495102882385,
+        "source_file": "src/main/java/com/example/demo/services/AdminServices.java",
+        "name": "getAdmin",
+        "class_name": "AdminServices",
+        "signature": "public Admin getAdmin(int id)",
+        "start_line": 24,
+        "end_line": 26
+      },
+      {
+        "rank": 3,
+        "function_id": "4c0fbc4e7b055bcd27ba3de0d72239e99b8f43ab775362aaa9dcd02a1a786591",
+        "cosine": 0.5646597743034363,
+        "source_file": "src/main/java/com/example/demo/services/AdminServices.java",
+        "name": "update",
+        "class_name": "AdminServices",
+        "signature": "public void update(Admin admin, int id)",
+        "start_line": 28,
+        "end_line": 39
+      }
+    ],
+    "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  {
+    "expected": "addAdmin",
+    "expected_id": "8c639c8df9d78cfed85ff5324a1ec718fa90d3c2bc37da348d0e79d0e81fb203",
+    "rank": 1,
+    "run_id": "20261228T053111Z-72c19fa8a14d",
+    "query": "Create an administrator account",
+    "scope": {
+      "repository": "FoodFrenzy",
+      "repository_version": "0005c9c085b45aa043efcd1c75b005c3ce1c9e52",
+      "repository_url": "https://github.com/scanurag/foodfrenzy",
+      "files": [
+        {
+          "source_file": "src/main/java/com/example/demo/services/AdminServices.java",
+          "sha256": "c2bfb38740caaa437591b63ebbeb27fa236e87e56b40884654654dbb86c3f5bc",
+          "run": "2402c04d31da5861-run6"
+        }
+      ]
+    },
+    "strategy": "BGE-M3 + FAISS",
+    "top_k": 3,
+    "candidate_count": 6,
+    "seeds": [
+      {
+        "rank": 1,
+        "function_id": "8c639c8df9d78cfed85ff5324a1ec718fa90d3c2bc37da348d0e79d0e81fb203",
+        "cosine": 0.6166209578514099,
+        "source_file": "src/main/java/com/example/demo/services/AdminServices.java",
+        "name": "addAdmin",
+        "class_name": "AdminServices",
+        "signature": "public void addAdmin(Admin admin)",
+        "start_line": 45,
+        "end_line": 47
+      },
+      {
+        "rank": 2,
+        "function_id": "c6258c9409d8dbc5369bea541add63fcb10544d433eda93477ec197883c33eab",
+        "cosine": 0.5952714085578918,
+        "source_file": "src/main/java/com/example/demo/services/AdminServices.java",
+        "name": "validateAdminCredentials",
+        "class_name": "AdminServices",
+        "signature": "public boolean validateAdminCredentials(String email, String password)",
+        "start_line": 49,
+        "end_line": 59
+      },
+      {
+        "rank": 3,
+        "function_id": "4c0fbc4e7b055bcd27ba3de0d72239e99b8f43ab775362aaa9dcd02a1a786591",
+        "cosine": 0.575412392616272,
+        "source_file": "src/main/java/com/example/demo/services/AdminServices.java",
+        "name": "update",
+        "class_name": "AdminServices",
+        "signature": "public void update(Admin admin, int id)",
+        "start_line": 28,
+        "end_line": 39
+      }
+    ],
+    "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  {
+    "expected": "borrowBook",
+    "expected_id": "9b595d46a52ae2069c69b01ecfec126c60e3ec26b400e8c60955014e00ed1c78",
+    "rank": 1,
+    "run_id": "20261228T053111Z-9ba2eab0739a",
+    "query": "What rules prevent borrowing a fourth book?",
+    "scope": {
+      "repository": "Java-Library-Management-Pro",
+      "repository_version": "70bcea7b059f0d46ff8cf00e2f4ad1472a63e38c",
+      "repository_url": "https://github.com/wadan3/java-library-management-pro",
+      "files": [
+        {
+          "source_file": "Member.java",
+          "sha256": "67e56fab5f44c916d09b01fa187c17acc266873af0c303f02655d562615d5146",
+          "run": "fcf4b8d229a549ff"
+        }
+      ]
+    },
+    "strategy": "BGE-M3 + FAISS",
+    "top_k": 3,
+    "candidate_count": 5,
+    "seeds": [
+      {
+        "rank": 1,
+        "function_id": "9b595d46a52ae2069c69b01ecfec126c60e3ec26b400e8c60955014e00ed1c78",
+        "cosine": 0.5868322849273682,
+        "source_file": "Member.java",
+        "name": "borrowBook",
+        "class_name": "Member",
+        "signature": "public void borrowBook(Book book)",
+        "start_line": 27,
+        "end_line": 34
+      },
+      {
+        "rank": 2,
+        "function_id": "7931af2f3bfbdff970eef6bb80911ab4f032b9d0d01f49016d69941d8a4e4efe",
+        "cosine": 0.5111837387084961,
+        "source_file": "Member.java",
+        "name": "returnBook",
+        "class_name": "Member",
+        "signature": "public void returnBook(Book book)",
+        "start_line": 36,
+        "end_line": 43
+      },
+      {
+        "rank": 3,
+        "function_id": "6e070e57707a3aec1ba4aaf0bac20572904f88845632d0e4b2aac9cf0a5ec3fc",
+        "cosine": 0.41195976734161377,
+        "source_file": "Member.java",
+        "name": "printMemberInfo",
+        "class_name": "Member",
+        "signature": "public void printMemberInfo()",
+        "start_line": 45,
+        "end_line": 55
+      }
+    ],
+    "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  {
+    "expected": "returnBook",
+    "expected_id": "7931af2f3bfbdff970eef6bb80911ab4f032b9d0d01f49016d69941d8a4e4efe",
+    "rank": 1,
+    "run_id": "20261228T053111Z-779ece8c54a3",
+    "query": "How does a member give a book back?",
+    "scope": {
+      "repository": "Java-Library-Management-Pro",
+      "repository_version": "70bcea7b059f0d46ff8cf00e2f4ad1472a63e38c",
+      "repository_url": "https://github.com/wadan3/java-library-management-pro",
+      "files": [
+        {
+          "source_file": "Member.java",
+          "sha256": "67e56fab5f44c916d09b01fa187c17acc266873af0c303f02655d562615d5146",
+          "run": "fcf4b8d229a549ff"
+        }
+      ]
+    },
+    "strategy": "BGE-M3 + FAISS",
+    "top_k": 3,
+    "candidate_count": 5,
+    "seeds": [
+      {
+        "rank": 1,
+        "function_id": "7931af2f3bfbdff970eef6bb80911ab4f032b9d0d01f49016d69941d8a4e4efe",
+        "cosine": 0.5948044061660767,
+        "source_file": "Member.java",
+        "name": "returnBook",
+        "class_name": "Member",
+        "signature": "public void returnBook(Book book)",
+        "start_line": 36,
+        "end_line": 43
+      },
+      {
+        "rank": 2,
+        "function_id": "6e070e57707a3aec1ba4aaf0bac20572904f88845632d0e4b2aac9cf0a5ec3fc",
+        "cosine": 0.5255998373031616,
+        "source_file": "Member.java",
+        "name": "printMemberInfo",
+        "class_name": "Member",
+        "signature": "public void printMemberInfo()",
+        "start_line": 45,
+        "end_line": 55
+      },
+      {
+        "rank": 3,
+        "function_id": "9b595d46a52ae2069c69b01ecfec126c60e3ec26b400e8c60955014e00ed1c78",
+        "cosine": 0.5106483697891235,
+        "source_file": "Member.java",
+        "name": "borrowBook",
+        "class_name": "Member",
+        "signature": "public void borrowBook(Book book)",
+        "start_line": 27,
+        "end_line": 34
+      }
+    ],
+    "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  {
+    "expected": "printMemberInfo",
+    "expected_id": "6e070e57707a3aec1ba4aaf0bac20572904f88845632d0e4b2aac9cf0a5ec3fc",
+    "rank": 2,
+    "run_id": "20261228T053111Z-49e86fcd3c77",
+    "query": "Display the member details",
+    "scope": {
+      "repository": "Java-Library-Management-Pro",
+      "repository_version": "70bcea7b059f0d46ff8cf00e2f4ad1472a63e38c",
+      "repository_url": "https://github.com/wadan3/java-library-management-pro",
+      "files": [
+        {
+          "source_file": "Member.java",
+          "sha256": "67e56fab5f44c916d09b01fa187c17acc266873af0c303f02655d562615d5146",
+          "run": "fcf4b8d229a549ff"
+        }
+      ]
+    },
+    "strategy": "BGE-M3 + FAISS",
+    "top_k": 3,
+    "candidate_count": 5,
+    "seeds": [
+      {
+        "rank": 1,
+        "function_id": "f14a70f9848ce95f179ca8132e827cf07925fbac169cff84d459c5cab4a4eb2d",
+        "cosine": 0.5998446941375732,
+        "source_file": "Member.java",
+        "name": "getMemberId",
+        "class_name": "Member",
+        "signature": "public String getMemberId()",
+        "start_line": 19,
+        "end_line": 21
+      },
+      {
+        "rank": 2,
+        "function_id": "6e070e57707a3aec1ba4aaf0bac20572904f88845632d0e4b2aac9cf0a5ec3fc",
+        "cosine": 0.5950559377670288,
+        "source_file": "Member.java",
+        "name": "printMemberInfo",
+        "class_name": "Member",
+        "signature": "public void printMemberInfo()",
+        "start_line": 45,
+        "end_line": 55
+      },
+      {
+        "rank": 3,
+        "function_id": "79a9fae32c7e0c853061877885a1c6c39d04b238bf7056777719b124ad2c9f04",
+        "cosine": 0.5850368142127991,
+        "source_file": "Member.java",
+        "name": "getName",
+        "class_name": "Member",
+        "signature": "public String getName()",
+        "start_line": 23,
+        "end_line": 25
+      }
+    ],
+    "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  {
+    "expected": "shouldFindVisitsByPetId",
+    "expected_id": "c6a593e388476b53788057f4c22a0a10b15b63109f07b7f2ddd383c36a1c07e0",
+    "rank": 1,
+    "run_id": "20261228T053111Z-9f597f73dc31",
+    "query": "Which test retrieves the visits of a pet by ID?",
+    "scope": {
+      "repository": "spring-petclinic",
+      "repository_version": "3be767b4d6ebde5e331302c546d31a3e6884737c",
+      "repository_url": "https://github.com/spring-projects/spring-petclinic",
+      "files": [
+        {
+          "source_file": "src/test/java/org/springframework/samples/petclinic/service/ClinicServiceTests.java",
+          "sha256": "b2ee15c0337a75ada96d83139fa08d81dd47d81c3094f5fca7917772770669bf",
+          "run": "97d3bebf406e9d97-run5"
+        }
+      ]
+    },
+    "strategy": "BGE-M3 + FAISS",
+    "top_k": 3,
+    "candidate_count": 12,
+    "seeds": [
+      {
+        "rank": 1,
+        "function_id": "c6a593e388476b53788057f4c22a0a10b15b63109f07b7f2ddd383c36a1c07e0",
+        "cosine": 0.6629270315170288,
+        "source_file": "src/test/java/org/springframework/samples/petclinic/service/ClinicServiceTests.java",
+        "name": "shouldFindVisitsByPetId",
+        "class_name": "ClinicServiceTests",
+        "signature": "@Test\n\tvoid shouldFindVisitsByPetId()",
+        "start_line": 237,
+        "end_line": 251
+      },
+      {
+        "rank": 2,
+        "function_id": "54976b6cbf8c6ca0a4e4b6eea532b51716d3bc0ed2ba5360b8c08115aa2b47cd",
+        "cosine": 0.6068195700645447,
+        "source_file": "src/test/java/org/springframework/samples/petclinic/service/ClinicServiceTests.java",
+        "name": "shouldAddNewVisitForPet",
+        "class_name": "ClinicServiceTests",
+        "signature": "@Test\n\t@Transactional\n\tvoid shouldAddNewVisitForPet()",
+        "start_line": 217,
+        "end_line": 235
+      },
+      {
+        "rank": 3,
+        "function_id": "d494fe96851f4ab005b40e6ff898056c5e78444e36f32e3a3c8c89fc9ad7228e",
+        "cosine": 0.5651183128356934,
+        "source_file": "src/test/java/org/springframework/samples/petclinic/service/ClinicServiceTests.java",
+        "name": "shouldFindAllPetTypes",
+        "class_name": "ClinicServiceTests",
+        "signature": "@Test\n\tvoid shouldFindAllPetTypes()",
+        "start_line": 147,
+        "end_line": 155
+      }
+    ],
+    "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  {
+    "expected": "shouldFindVets",
+    "expected_id": "a0f0504a619e0f0a786667a23854e6de6312984b08e86fff63ef74677c2c9d22",
+    "rank": 1,
+    "run_id": "20261228T053112Z-d2533f327f0d",
+    "query": "Where are veterinarian specialties checked?",
+    "scope": {
+      "repository": "spring-petclinic",
+      "repository_version": "3be767b4d6ebde5e331302c546d31a3e6884737c",
+      "repository_url": "https://github.com/spring-projects/spring-petclinic",
+      "files": [
+        {
+          "source_file": "src/test/java/org/springframework/samples/petclinic/service/ClinicServiceTests.java",
+          "sha256": "b2ee15c0337a75ada96d83139fa08d81dd47d81c3094f5fca7917772770669bf",
+          "run": "97d3bebf406e9d97-run5"
+        }
+      ]
+    },
+    "strategy": "BGE-M3 + FAISS",
+    "top_k": 3,
+    "candidate_count": 12,
+    "seeds": [
+      {
+        "rank": 1,
+        "function_id": "a0f0504a619e0f0a786667a23854e6de6312984b08e86fff63ef74677c2c9d22",
+        "cosine": 0.5521145462989807,
+        "source_file": "src/test/java/org/springframework/samples/petclinic/service/ClinicServiceTests.java",
+        "name": "shouldFindVets",
+        "class_name": "ClinicServiceTests",
+        "signature": "@Test\n\tvoid shouldFindVets()",
+        "start_line": 206,
+        "end_line": 215
+      },
+      {
+        "rank": 2,
+        "function_id": "d494fe96851f4ab005b40e6ff898056c5e78444e36f32e3a3c8c89fc9ad7228e",
+        "cosine": 0.4275099039077759,
+        "source_file": "src/test/java/org/springframework/samples/petclinic/service/ClinicServiceTests.java",
+        "name": "shouldFindAllPetTypes",
+        "class_name": "ClinicServiceTests",
+        "signature": "@Test\n\tvoid shouldFindAllPetTypes()",
+        "start_line": 147,
+        "end_line": 155
+      },
+      {
+        "rank": 3,
+        "function_id": "54976b6cbf8c6ca0a4e4b6eea532b51716d3bc0ed2ba5360b8c08115aa2b47cd",
+        "cosine": 0.40852418541908264,
+        "source_file": "src/test/java/org/springframework/samples/petclinic/service/ClinicServiceTests.java",
+        "name": "shouldAddNewVisitForPet",
+        "class_name": "ClinicServiceTests",
+        "signature": "@Test\n\t@Transactional\n\tvoid shouldAddNewVisitForPet()",
+        "start_line": 217,
+        "end_line": 235
+      }
+    ],
+    "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  {
+    "expected": "shouldInsertOwner",
+    "expected_id": "9cd36cb48cbfa375f302ef62e6947c4731e0b23b28b6b5851f564c475731281c",
+    "rank": 2,
+    "run_id": "20261228T053112Z-b95a9ca5b173",
+    "query": "Which test registers a new owner?",
+    "scope": {
+      "repository": "spring-petclinic",
+      "repository_version": "3be767b4d6ebde5e331302c546d31a3e6884737c",
+      "repository_url": "https://github.com/spring-projects/spring-petclinic",
+      "files": [
+        {
+          "source_file": "src/test/java/org/springframework/samples/petclinic/service/ClinicServiceTests.java",
+          "sha256": "b2ee15c0337a75ada96d83139fa08d81dd47d81c3094f5fca7917772770669bf",
+          "run": "97d3bebf406e9d97-run5"
+        }
+      ]
+    },
+    "strategy": "BGE-M3 + FAISS",
+    "top_k": 3,
+    "candidate_count": 12,
+    "seeds": [
+      {
+        "rank": 1,
+        "function_id": "b06070130185669ed777985e5e1ca007b6315117b76ed4b396a2120d0e7cdf72",
+        "cosine": 0.5445910692214966,
+        "source_file": "src/test/java/org/springframework/samples/petclinic/service/ClinicServiceTests.java",
+        "name": "shouldUpdateOwner",
+        "class_name": "ClinicServiceTests",
+        "signature": "@Test\n\t@Transactional\n\tvoid shouldUpdateOwner()",
+        "start_line": 128,
+        "end_line": 145
+      },
+      {
+        "rank": 2,
+        "function_id": "9cd36cb48cbfa375f302ef62e6947c4731e0b23b28b6b5851f564c475731281c",
+        "cosine": 0.5328370928764343,
+        "source_file": "src/test/java/org/springframework/samples/petclinic/service/ClinicServiceTests.java",
+        "name": "shouldInsertOwner",
+        "class_name": "ClinicServiceTests",
+        "signature": "@Test\n\t@Transactional\n\tvoid shouldInsertOwner()",
+        "start_line": 109,
+        "end_line": 126
+      },
+      {
+        "rank": 3,
+        "function_id": "54976b6cbf8c6ca0a4e4b6eea532b51716d3bc0ed2ba5360b8c08115aa2b47cd",
+        "cosine": 0.5299103260040283,
+        "source_file": "src/test/java/org/springframework/samples/petclinic/service/ClinicServiceTests.java",
+        "name": "shouldAddNewVisitForPet",
+        "class_name": "ClinicServiceTests",
+        "signature": "@Test\n\t@Transactional\n\tvoid shouldAddNewVisitForPet()",
+        "start_line": 217,
+        "end_line": 235
+      }
+    ],
+    "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  {
+    "expected": "shouldFailToInsertDuplicatePetNameForSameOwner",
+    "expected_id": "4293ceaf67399a43076411e920e3c076822cb8c34a34e874fb4cf73f74dcb50c",
+    "rank": 1,
+    "run_id": "20261228T053112Z-1d15f9202a59",
+    "query": "Which test rejects duplicate pet names for one owner?",
+    "scope": {
+      "repository": "spring-petclinic",
+      "repository_version": "3be767b4d6ebde5e331302c546d31a3e6884737c",
+      "repository_url": "https://github.com/spring-projects/spring-petclinic",
+      "files": [
+        {
+          "source_file": "src/test/java/org/springframework/samples/petclinic/service/ClinicServiceTests.java",
+          "sha256": "b2ee15c0337a75ada96d83139fa08d81dd47d81c3094f5fca7917772770669bf",
+          "run": "97d3bebf406e9d97-run5"
+        }
+      ]
+    },
+    "strategy": "BGE-M3 + FAISS",
+    "top_k": 3,
+    "candidate_count": 12,
+    "seeds": [
+      {
+        "rank": 1,
+        "function_id": "4293ceaf67399a43076411e920e3c076822cb8c34a34e874fb4cf73f74dcb50c",
+        "cosine": 0.6421946883201599,
+        "source_file": "src/test/java/org/springframework/samples/petclinic/service/ClinicServiceTests.java",
+        "name": "shouldFailToInsertDuplicatePetNameForSameOwner",
+        "class_name": "ClinicServiceTests",
+        "signature": "@Test\n\t@Transactional\n\tvoid shouldFailToInsertDuplicatePetNameForSameOwner()",
+        "start_line": 253,
+        "end_line": 277
+      },
+      {
+        "rank": 2,
+        "function_id": "4c655d216f6ccde687ca24442edf99fa0c4d2a7299f58747672606693dc70bb6",
+        "cosine": 0.6001108884811401,
+        "source_file": "src/test/java/org/springframework/samples/petclinic/service/ClinicServiceTests.java",
+        "name": "shouldAllowSamePetNameForDifferentOwners",
+        "class_name": "ClinicServiceTests",
+        "signature": "@Test\n\t@Transactional\n\tvoid shouldAllowSamePetNameForDifferentOwners()",
+        "start_line": 279,
+        "end_line": 313
+      },
+      {
+        "rank": 3,
+        "function_id": "714248942ec5f2f02f7cc50a6cd5bb7fb0d642e61ffc854cea41a9516d3a913b",
+        "cosine": 0.5387161374092102,
+        "source_file": "src/test/java/org/springframework/samples/petclinic/service/ClinicServiceTests.java",
+        "name": "shouldFindSingleOwnerWithPet",
+        "class_name": "ClinicServiceTests",
+        "signature": "@Test\n\tvoid shouldFindSingleOwnerWithPet()",
+        "start_line": 98,
+        "end_line": 107
+      }
+    ],
+    "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  {
+    "expected": "disable",
+    "expected_id": "510b5242139b18a4df1d268b5dc7b5151f5700883ef5fba2e96513ae67d0af9c",
+    "rank": 1,
+    "run_id": "20261228T053113Z-d2fb1ace5fb8",
+    "query": "Turn off the calculator buttons",
+    "scope": {
+      "repository": "Calculator-javaProject",
+      "repository_version": "fb3e6a0203938083d51c9b8b4013c26360d16e7f",
+      "repository_url": "https://github.com/saurabh-pec/calculator-javaproject",
+      "files": [
+        {
+          "source_file": "src/main/java/Calculator.java",
+          "sha256": "ce9b5e01dbe2f2a400c44cc4598831c958f54cf59ff8902d590a2b4107b29d30",
+          "run": "4c5e3746a2209c44-run3"
+        }
+      ]
+    },
+    "strategy": "BGE-M3 + FAISS",
+    "top_k": 3,
+    "candidate_count": 48,
+    "seeds": [
+      {
+        "rank": 1,
+        "function_id": "510b5242139b18a4df1d268b5dc7b5151f5700883ef5fba2e96513ae67d0af9c",
+        "cosine": 0.6562683582305908,
+        "source_file": "src/main/java/Calculator.java",
+        "name": "disable",
+        "class_name": "Calculator",
+        "signature": "public void disable()",
+        "start_line": 61,
+        "end_line": 83
+      },
+      {
+        "rank": 2,
+        "function_id": "4ccd9bc30e32347dbf9ffd388b47569db44a3806e397a795c51ca960bf980e1f",
+        "cosine": 0.5655179023742676,
+        "source_file": "src/main/java/Calculator.java",
+        "name": "enable",
+        "class_name": "Calculator",
+        "signature": "public void enable()",
+        "start_line": 37,
+        "end_line": 60
+      },
+      {
+        "rank": 3,
+        "function_id": "92db73f14b1d7ac98c639a8be4e4cb09e92d71d091d4879cde6f175e33015d06",
+        "cosine": 0.4894193410873413,
+        "source_file": "src/main/java/Calculator.java",
+        "name": "jRadioButton2ActionPerformed",
+        "class_name": "Calculator",
+        "signature": "private void jRadioButton2ActionPerformed(java.awt.event.ActionEvent evt)",
+        "start_line": 627,
+        "end_line": 629
+      }
+    ],
+    "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  {
+    "expected": "arithemetic_operator",
+    "expected_id": "fc87d4b084cc1e2478973df57705d73d24ed5480cdb0a9166e5d6d7b2a1bc5e6",
+    "rank": 1,
+    "run_id": "20261228T053113Z-42c870a37473",
+    "query": "Where are the arithmetic operations performed?",
+    "scope": {
+      "repository": "Calculator-javaProject",
+      "repository_version": "fb3e6a0203938083d51c9b8b4013c26360d16e7f",
+      "repository_url": "https://github.com/saurabh-pec/calculator-javaproject",
+      "files": [
+        {
+          "source_file": "src/main/java/Calculator.java",
+          "sha256": "ce9b5e01dbe2f2a400c44cc4598831c958f54cf59ff8902d590a2b4107b29d30",
+          "run": "4c5e3746a2209c44-run3"
+        }
+      ]
+    },
+    "strategy": "BGE-M3 + FAISS",
+    "top_k": 3,
+    "candidate_count": 48,
+    "seeds": [
+      {
+        "rank": 1,
+        "function_id": "fc87d4b084cc1e2478973df57705d73d24ed5480cdb0a9166e5d6d7b2a1bc5e6",
+        "cosine": 0.5074537396430969,
+        "source_file": "src/main/java/Calculator.java",
+        "name": "arithemetic_operator",
+        "class_name": "Calculator",
+        "signature": "public void arithemetic_operator()",
+        "start_line": 8,
+        "end_line": 32
+      },
+      {
+        "rank": 2,
+        "function_id": "721b104aaf534e47e756c4a3bee899c49c2a6203be7f280188dae300e64b0e05",
+        "cosine": 0.4611571133136749,
+        "source_file": "src/main/java/Calculator.java",
+        "name": "jButton15ActionPerformed",
+        "class_name": "Calculator",
+        "signature": "private void jButton15ActionPerformed(java.awt.event.ActionEvent evt)",
+        "start_line": 498,
+        "end_line": 504
+      },
+      {
+        "rank": 3,
+        "function_id": "311f65aafc05feb1d6a336e3b5f76512c41e0947570fa63f377f47c10f06ad87",
+        "cosine": 0.4103447198867798,
+        "source_file": "src/main/java/Calculator.java",
+        "name": "jButton3ActionPerformed",
+        "class_name": "Calculator",
+        "signature": "private void jButton3ActionPerformed(java.awt.event.ActionEvent evt)",
+        "start_line": 566,
+        "end_line": 576
+      }
+    ],
+    "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  {
+    "expected": "enable",
+    "expected_id": "4ccd9bc30e32347dbf9ffd388b47569db44a3806e397a795c51ca960bf980e1f",
+    "rank": 2,
+    "run_id": "20261228T053113Z-dfa8d9fe7141",
+    "query": "Make the calculator buttons usable again",
+    "scope": {
+      "repository": "Calculator-javaProject",
+      "repository_version": "fb3e6a0203938083d51c9b8b4013c26360d16e7f",
+      "repository_url": "https://github.com/saurabh-pec/calculator-javaproject",
+      "files": [
+        {
+          "source_file": "src/main/java/Calculator.java",
+          "sha256": "ce9b5e01dbe2f2a400c44cc4598831c958f54cf59ff8902d590a2b4107b29d30",
+          "run": "4c5e3746a2209c44-run3"
+        }
+      ]
+    },
+    "strategy": "BGE-M3 + FAISS",
+    "top_k": 3,
+    "candidate_count": 48,
+    "seeds": [
+      {
+        "rank": 1,
+        "function_id": "510b5242139b18a4df1d268b5dc7b5151f5700883ef5fba2e96513ae67d0af9c",
+        "cosine": 0.6319475173950195,
+        "source_file": "src/main/java/Calculator.java",
+        "name": "disable",
+        "class_name": "Calculator",
+        "signature": "public void disable()",
+        "start_line": 61,
+        "end_line": 83
+      },
+      {
+        "rank": 2,
+        "function_id": "4ccd9bc30e32347dbf9ffd388b47569db44a3806e397a795c51ca960bf980e1f",
+        "cosine": 0.6087023019790649,
+        "source_file": "src/main/java/Calculator.java",
+        "name": "enable",
+        "class_name": "Calculator",
+        "signature": "public void enable()",
+        "start_line": 37,
+        "end_line": 60
+      },
+      {
+        "rank": 3,
+        "function_id": "699ed64d943e3886d3f5c6559e21f1a881de50ea86034b33b67f698d227a5762",
+        "cosine": 0.5401824712753296,
+        "source_file": "src/main/java/Calculator.java",
+        "name": "run",
+        "class_name": "Anonymous Runnable",
+        "signature": "public void run()",
+        "start_line": 657,
+        "end_line": 659
+      }
+    ],
+    "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  }
+]

@@ -122,6 +122,7 @@ def start():
     from PySide6.QtWidgets import QWidget, QHBoxLayout, QLabel
     tabs.setWindowTitle('Graph Studio  /  Java analysis')
     tabs.setObjectName('engines')
+    tabs.tabBar().setExpanding(False)
     logo = QIcon(str(ROOT/'assets/studio.svg'))
     tabs.setWindowIcon(logo)
     brand = QWidget()
@@ -141,7 +142,10 @@ def start():
     normalization = NormalizationTab()
     tabs.addTab(normalization,'Graph Normalization')
     from ContextEngineering.ui.catalog_tab import CatalogTab
-    tabs.addTab(CatalogTab(),'Catalog && Search')
+    from ContextEngineering.ui.context_tab import ContextTab
+    catalog=CatalogTab()
+    tabs.addTab(catalog,'Catalog && Search')
+    tabs.addTab(ContextTab(catalog),'Context Retrieval')
     tabs.currentChanged.connect(lambda i: normalization.refresh() if tabs.widget(i) is normalization else None)
     tabs.resize(1260,830)
     tabs.setCurrentIndex(1)

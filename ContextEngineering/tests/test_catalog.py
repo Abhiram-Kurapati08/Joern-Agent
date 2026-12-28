@@ -18,7 +18,8 @@ class CatalogTests(unittest.TestCase):
             self.assertEqual(len(ids),len(set(ids)))
             self.assertTrue(set(ids)<=functions)
             self.assertEqual(ids,load(path)['function_ids'])
-            self.assertEqual(len(ids),len(load(dest/'bm25.json')))
+            if load(path).get('has_keyword_index',True):
+                self.assertEqual(len(ids),len(load(dest/'bm25.json')))
             self.assertTrue((dest/'vectors.faiss').stat().st_size>0)
             for r in rows:
                 if r['name']=='validateAdminCredentials' and graph['metadata']['sha256'].startswith('c2bfb38740caaa43'):

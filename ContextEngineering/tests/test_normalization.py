@@ -209,8 +209,8 @@ class Desktop(unittest.TestCase):
 
         app, tabs = start()
         try:
-            self.assertEqual(tabs.count(), 5)
-            for i in range(5):
+            self.assertEqual(tabs.count(), 6)
+            for i in range(6):
                 tabs.setCurrentIndex(i)
                 app.processEvents()
                 self.assertTrue(tabs.currentWidget().isVisible())
@@ -226,6 +226,7 @@ class Desktop(unittest.TestCase):
                     entry = joern.entries[joern.files.itemData(item)]
                     self.assertEqual(entry["method_category"], "SOURCE_METHOD")
                     self.assertNotIn(entry["content"], ("EMPTY", "PLACEHOLDER_ONLY"))
+            tabs.setCurrentIndex(3)
             w = tabs.widget(3)
             with tempfile.TemporaryDirectory() as tmp:
                 root = Path(tmp)

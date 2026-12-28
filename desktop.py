@@ -401,7 +401,7 @@ class Studio(QMainWindow):
         
 
 def launch():
-    app = QApplication(sys.argv)
+    app = QApplication.instance() or QApplication(sys.argv)
     app.setStyle('Fusion')
     app.setStyleSheet((ROOT/'desktop.qss').read_text(encoding='utf-8-sig').replace('ASSETS', (ROOT/'assets').as_posix()))
     window = Studio()

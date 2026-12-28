@@ -35,7 +35,7 @@ class CatalogTab(QWidget):
         self.query.setClearButtonEnabled(True)
         self.query.returnPressed.connect(lambda:self.send('search'))
         self.mode=QComboBox()
-        self.mode.addItems(['Hybrid','Semantic','Keyword'])
+        self.mode.addItems(['Hybrid','Semantic','Keyword','BM25 + Graph'])
         search=button('Search',lambda:self.send('search'))
         search.setObjectName('primary')
         self.mode.currentIndexChanged.connect(self.change_mode)
@@ -83,7 +83,12 @@ class CatalogTab(QWidget):
         layout.addLayout(split,1)
         self.proc=QProcess(self)
         self.proc.readyReadStandardOutput.connect(self.receive)
-        self.proc.errorOccurred.connect(lambda _:self.done('Worker unavailable. Check search-requirements.txt and system Python.'))
+        self.active=None
+        self.graph_proc=QProcess(self)
+        self.graph_proc.readyReadStandardOutput.connect(self.receive)
+        for proc in (self.proc,self.graph_proc):
+            proc.errorOccurred.connect(lambda _,p=proc:self.done('Worker unavailable. Check system Python.') if self.active is p else None)
+        self.graph_proc.finished.connect(lambda *_:self.done('Graph worker stopped.') if self.active is self.graph_proc else None)
         self.proc.finished.connect(self.stopped)
         self.busy=False
         self.action=None
@@ -103,13 +108,14 @@ class CatalogTab(QWidget):
         self.proc.start(sys._base_executable,['-B',str(Path(__file__).resolve().parents[1]/'search.py'),'--warm'])
 
     def shutdown(self):
-        if self.proc.state()!=QProcess.NotRunning:
-            self.proc.kill()
-            self.proc.waitForFinished(3000)
+        for proc in (self.proc,self.graph_proc):
+            if proc.state()!=QProcess.NotRunning:
+                proc.kill()
+                proc.waitForFinished(3000)
 
     def stopped(self,*args):
         self.device.setText('Model offline')
-        if self.busy: self.done(self.proc.readAllStandardError().data().decode(errors='replace')[-450:] or 'Search worker stopped.')
+        if self.active is self.proc: self.done(self.proc.readAllStandardError().data().decode(errors='replace')[-450:] or 'Search worker stopped.')
 
     def showEvent(self,event):
         super().showEvent(event)
@@ -191,7 +197,8 @@ class CatalogTab(QWidget):
         else:
             self.status.setText('Run Graph Normalization on a Java file first.')
 
-    def display(self,ids):
+    def display(self,ids,scores=None,bundle=None):
+        self.bundle=bundle
         self.list.clear()
         self.shown=ids
         self.title.setText('No matching methods' if self.ranked else 'No methods to display')
@@ -204,8 +211,17 @@ class CatalogTab(QWidget):
         for rank,i in enumerate(ids,1):
             r,m=self.rows[i]
             prefix=f'{rank:02}   ' if self.ranked else ''
+            if bundle:prefix=bundle[rank-1]['role']+'   ·   '
             self.list.addItem(f"{prefix}{r['name']}\n{Path(m['source_file']).name}   ·   L{r['declaration_line']}")
-            self.list.item(rank-1).setToolTip(r['signature']+'\n'+m['repository']+' / '+m['source_file']+' @ '+m['repository_version'][:9])
+            item=self.list.item(rank-1)
+            tip=r['signature']+'\n'+m['repository']+' / '+m['source_file']+' @ '+m['repository_version'][:9]
+            if bundle:tip+='\n'+bundle[rank-1]['reason']
+            if scores is not None and scores.get(i) is not None:
+                score=scores[i]
+                item.setData(Qt.UserRole,score)
+                item.setData(Qt.AccessibleTextRole,item.text()+f' FAISS cosine similarity {score:.6f}')
+                tip+=f'\nFAISS cosine similarity: {score!r}\nHigher values indicate greater similarity.'
+            item.setToolTip(tip)
         if ids:self.list.setCurrentRow(0)
 
     def show_method(self,i):
@@ -215,6 +231,10 @@ class CatalogTab(QWidget):
         span=f"Lines {r['start_line']}–{r['end_line']}" if r['end_line']!=r['start_line'] else f"Line {r['start_line']}"
         self.location.setText(f"{m['repository']}   /   {Path(m['source_file']).name}    ·    {span}    ·    {m['repository_version'][:9]}")
         self.location.setToolTip(m['source_file'])
+        if self.bundle:
+            reason=self.bundle[i]['reason']
+            self.location.setText(self.location.text()+'\n'+(reason if len(reason)<165 else reason[:160]+'…'))
+            self.location.setToolTip(m['source_file']+'\n'+reason)
         self.overview.setHtml(overview(r))
         self.overview.verticalScrollBar().setValue(0)
         self.code.load(r)
@@ -238,19 +258,43 @@ class CatalogTab(QWidget):
             self.title.setText('Searching methods…')
             self.location.setText(self.query.text())
         self.status.setText('Processing locally…')
-        self.start_worker()
-        self.proc.write((json.dumps(dict(action=action,folders=list(map(str,self.selected())),query=self.query.text(),mode=self.mode.currentText()))+'\n').encode())
+        if action=='search' and self.mode.currentText()=='BM25 + Graph':
+            self.active=self.graph_proc
+            if self.graph_proc.state()==QProcess.NotRunning:
+                self.graph_proc.start(sys._base_executable,['-B',str(Path(__file__).resolve().parents[1]/'search.py')])
+        else:
+            self.active=self.proc
+            self.start_worker()
+        self.active.write((json.dumps(dict(action=action,folders=list(map(str,self.selected())),query=self.query.text(),mode=self.mode.currentText()))+'\n').encode())
 
-    def done(self,message):
+    def request_seeds(self,request,callback):
+        if self.busy:
+            callback(None,'The catalog worker is busy. Retry when it finishes.')
+            return
+        self.action='seeds'
+        self.context_callback=callback
+        self.busy=True
+        self.active=self.proc
+        for control in self.controls:control.setEnabled(False)
+        self.start_worker()
+        self.proc.write((json.dumps(request)+'\n').encode())
+
+    def done(self,message,result=None):
+        self.active=None
         self.busy=False
         for control in self.controls:control.setEnabled(True)
+        if self.action=='seeds':
+            self.action=None
+            self.context_callback(result,message)
+            return
         if message and self.action=='search':
             self.title.setText('Search could not finish')
         self.status.setText(message)
 
     def receive(self):
-        while self.proc.canReadLine():
-            s=bytes(self.proc.readLine())
+        proc=self.sender()
+        while proc.canReadLine():
+            s=bytes(proc.readLine())
             try: msg=json.loads(s)
             except ValueError:continue
             if msg.get('device'):
@@ -264,6 +308,9 @@ class CatalogTab(QWidget):
             if 'error' in msg:
                 self.done(msg['error'])
                 continue
+            if self.action=='seeds':
+                self.done('',msg['result'])
+                continue
             self.done('')
             self.snapshot=self.catalog_state(self.folders)
             if self.action!='search':self.query.clear()
@@ -275,7 +322,16 @@ class CatalogTab(QWidget):
                     self.display([])
                     self.status.setText('Catalog changed. Rebuild the index and search again.')
                     continue
-                self.display(ids)
+                scores={v['id']:v['cosine'] for v in msg['result']} if self.mode.currentText()=='Semantic' else None
+                if self.mode.currentText()=='BM25 + Graph':
+                    self.display(ids,bundle=msg['result'])
+                    if ids:
+                        seed=self.rows[ids[0]][0]['name']
+                        self.status.setText(f"BM25 seed: {seed}   ·   {len(ids)-1} related methods shown   ·   Same file and commit")
+                    else:
+                        self.status.setText('No BM25 match. Try a method name or a term from the code.')
+                    continue
+                self.display(ids,scores)
                 self.status.setText(f'{self.mode.currentText()}   ·   {len(self.shown)} results from '+self.status.text())
 
     def export(self):
